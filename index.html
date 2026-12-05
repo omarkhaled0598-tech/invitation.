@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Omar & Wafaa Invitation</title>
+    <title>Omar & Wafaa Wedding Invitation</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,9 +45,9 @@
     <!-- Custom Styles -->
     <style>
         html { scroll-behavior: smooth; }
-        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar { width: 5px; }
         .custom-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
-        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.4); border-radius: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.45); border-radius: 4px; }
 
         .envelope-flap { clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%); }
         .envelope-top-flap {
@@ -72,10 +72,15 @@
         .accordion-content {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.4s ease-out, opacity 0.3s ease;
+            transition: max-height 0.35s ease-out, opacity 0.25s ease, padding 0.25s ease;
             opacity: 0;
+            padding-bottom: 0;
         }
-        .accordion-content.open { max-height: 250px; opacity: 1; }
+        .accordion-content.open {
+            max-height: 220px;
+            opacity: 1;
+            padding-bottom: 1rem;
+        }
 
         #toast {
             transform: translateY(100px);
@@ -85,35 +90,33 @@
         .polaroid-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5); }
     </style>
 </head>
-<body class="bg-zinc-950 text-cream font-sans min-h-screen flex items-center justify-center p-0 md:p-4 select-none">
+<body class="bg-zinc-950 text-cream font-sans min-h-[100dvh] flex items-center justify-center p-0 md:p-6">
 
-    <div class="relative w-full max-w-[430px] h-[100vh] md:h-[880px] bg-burgundy rounded-0 md:rounded-[48px] shadow-2xl overflow-hidden border-0 md:border-[10px] border-zinc-800 flex flex-col">
+    <!-- Main Container -->
+    <div class="relative w-full max-w-[480px] h-[100dvh] md:h-[90dvh] md:max-h-[900px] bg-burgundy rounded-none md:rounded-[36px] shadow-[0_20px_60px_rgba(0,0,0,0.85)] overflow-hidden border-0 md:border border-gold/30 flex flex-col">
         
-        <!-- Mobile Dynamic Island -->
-        <div class="hidden md:flex absolute top-0 inset-x-0 h-7 z-50 justify-center items-center pointer-events-none">
-            <div class="w-28 h-4 bg-black rounded-full flex items-center justify-end px-2 gap-1.5">
-                <div class="w-2.5 h-2.5 rounded-full bg-zinc-900 border border-zinc-800"></div>
-                <div class="w-2 h-2 rounded-full bg-blue-900/40"></div>
-            </div>
-        </div>
-
         <!-- Sticky Controls -->
         <div id="floating-controls" class="absolute top-4 inset-x-4 z-40 flex justify-between items-center opacity-0 transition-opacity duration-700 pointer-events-none">
-            <button onclick="toggleLanguage()" class="bg-black/40 backdrop-blur-md border border-gold/40 rounded-full px-3.5 py-1.5 text-[11px] font-cinzel text-gold flex items-center gap-1.5 shadow-lg hover:scale-105 transition-transform pointer-events-auto cursor-pointer">
+            <button onclick="toggleLanguage()" class="bg-black/45 backdrop-blur-md border border-gold/40 rounded-full px-3.5 py-1.5 text-[11px] font-cinzel text-gold flex items-center gap-1.5 shadow-lg hover:scale-105 transition-transform pointer-events-auto cursor-pointer">
                 <i class="fa-solid fa-globe text-xs"></i>
                 <span id="lang-btn-text">العربية</span>
             </button>
-            
-            <button id="music-toggle-btn" onclick="toggleAudio()" class="w-9 h-9 rounded-full bg-black/40 backdrop-blur-md border border-gold/40 flex items-center justify-center text-gold shadow-lg hover:scale-105 transition-transform pointer-events-auto cursor-pointer">
-                <i id="music-icon" class="fa-solid fa-music text-xs"></i>
-            </button>
+
+            <div class="flex items-center gap-2 pointer-events-auto">
+                <button onclick="replayEnvelope()" title="Replay Envelope" class="w-9 h-9 rounded-full bg-black/45 backdrop-blur-md border border-gold/40 flex items-center justify-center text-gold shadow-lg hover:scale-105 transition-transform cursor-pointer">
+                    <i class="fa-solid fa-envelope-open-text text-xs"></i>
+                </button>
+                <button id="music-toggle-btn" onclick="toggleAudio()" title="Toggle Music" class="w-9 h-9 rounded-full bg-black/45 backdrop-blur-md border border-gold/40 flex items-center justify-center text-gold shadow-lg hover:scale-105 transition-transform cursor-pointer">
+                    <i id="music-icon" class="fa-solid fa-music text-xs"></i>
+                </button>
+            </div>
         </div>
 
         <!-- ENVELOPE SCREEN -->
-        <div id="envelope-screen" class="absolute inset-0 bg-[#EFE8DF] z-50 flex flex-col justify-between items-center p-6 text-zinc-800 transition-all duration-1000">
+        <div id="envelope-screen" class="absolute inset-0 bg-[#EFE8DF] z-50 flex flex-col justify-between items-center p-6 text-zinc-800 transition-all duration-1000 select-none">
             <div class="pt-8 text-center">
                 <p id="env-sub" class="font-serif italic text-zinc-600 text-sm md:text-base leading-relaxed px-4" data-i18n="env_sub">
-                    Your guests won't just open the invitation,<br>they'll experience it 🥹💍
+                    You are cordially invited to share in our joy<br>as we begin our forever together 💍✨
                 </p>
             </div>
 
@@ -123,14 +126,14 @@
                 <div id="inner-card-peek" class="absolute inset-x-3 bottom-3 top-6 bg-burgundy rounded flex flex-col items-center justify-center p-4 text-center transition-transform duration-700">
                     <p class="font-cinzel text-xs text-gold tracking-widest uppercase" data-i18n="wedding">Wedding</p>
                     <p class="font-script text-3xl text-cream my-1" data-i18n="couple_names">Omar & Wafaa</p>
-                    <p class="font-sans text-[9px] text-cream/70 tracking-widest" data-i18n="event_date_short">December 18, 2026</p>
+                    <p class="font-sans text-[10px] text-cream/75 tracking-widest" data-i18n="event_date_short">December 18, 2026</p>
                 </div>
 
                 <div class="absolute inset-0 bg-[#E6DACB] rounded-lg envelope-flap shadow-md border-t border-white/60 pointer-events-none"></div>
                 <div id="top-flap" class="absolute inset-x-0 top-0 h-[120px] bg-[#DFCFC0] rounded-t-lg envelope-top-flap shadow-md border-b border-black/5"></div>
 
                 <div class="absolute inset-0 flex items-center justify-center z-20">
-                    <button onclick="openEnvelope()" class="wax-seal-pulse group relative w-20 h-20 rounded-full bg-gradient-to-br from-red-700 via-burgundy-dark to-red-950 border-2 border-red-900/60 shadow-2xl flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-110 active:scale-95">
+                    <button onclick="openEnvelope()" aria-label="Open Invitation" class="wax-seal-pulse group relative w-20 h-20 rounded-full bg-gradient-to-br from-red-700 via-burgundy-dark to-red-950 border-2 border-red-900/60 shadow-2xl flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-110 active:scale-95">
                         <div class="absolute inset-1 rounded-full border border-gold/40 opacity-80"></div>
                         <div class="w-10 h-10 rounded-full bg-red-800/80 border border-red-500/30 flex items-center justify-center shadow-inner">
                             <i class="fa-solid fa-heart text-gold text-lg group-hover:scale-110 transition-transform"></i>
@@ -151,46 +154,46 @@
         <!-- MAIN INVITATION CONTENT -->
         <div id="main-content" class="custom-scroll flex-1 overflow-y-auto bg-burgundy opacity-0 transition-opacity duration-1000">
             
-            <!-- SECTION 1 -->
-            <section class="min-h-[85vh] flex flex-col items-center justify-center px-6 pt-16 pb-10 text-center relative">
-                <div class="absolute inset-6 border border-gold/30 rounded-3xl pointer-events-none flex flex-col justify-between p-3">
+            <!-- SECTION 1: HERO -->
+            <section class="min-h-[85dvh] flex flex-col items-center justify-center px-6 pt-16 pb-10 text-center relative">
+                <div class="absolute inset-5 border border-gold/30 rounded-3xl pointer-events-none flex flex-col justify-between p-3">
                     <div class="flex justify-between text-gold/40 text-xs"><span>✦</span><span>✦</span></div>
                     <div class="flex justify-between text-gold/40 text-xs"><span>✦</span><span>✦</span></div>
                 </div>
 
-                <p class="font-cinzel text-[10px] md:text-xs tracking-[0.3em] text-gold/90 uppercase mb-4" data-i18n="invite_title">
+                <p class="font-cinzel text-[10px] md:text-xs tracking-[0.28em] text-gold/90 uppercase mb-3" data-i18n="invite_title">
                     We Joyfully Invite You To Our Wedding
                 </p>
 
                 <h1 class="font-script text-6xl md:text-7xl text-cream my-2 drop-shadow-md" data-i18n="hero_names">
-                    Omar <span class="text-gold font-serif text-4xl">&</span> Wafaa
+                    Omar <span class="text-gold font-serif text-3xl mx-1">&amp;</span> Wafaa
                 </h1>
 
-                <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent my-6"></div>
+                <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent my-5"></div>
 
-                <div class="w-full max-w-xs my-4">
-                    <div class="relative bg-cream p-3 pb-6 rounded shadow-2xl polaroid-shadow transform -rotate-2 hover:rotate-0 transition-transform duration-500">
+                <div class="w-full max-w-xs my-3">
+                    <div class="relative bg-cream p-3 pb-5 rounded shadow-2xl polaroid-shadow transform -rotate-2 hover:rotate-0 transition-transform duration-500">
                         <div class="relative h-56 w-full overflow-hidden rounded bg-zinc-900">
-                            <img id="polaroid-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Omar and Wafaa" class="w-full h-full object-cover transition-opacity duration-500">
+                            <img id="polaroid-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Omar and Wafaa" class="w-full h-full object-cover transition-opacity duration-300">
                             
-                            <button onclick="prevPhoto()" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/40 text-cream text-xs flex items-center justify-center">❮</button>
-                            <button onclick="nextPhoto()" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/40 text-cream text-xs flex items-center justify-center">❯</button>
+                            <button onclick="prevPhoto()" aria-label="Previous Photo" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/45 hover:bg-black/70 text-cream text-xs flex items-center justify-center cursor-pointer transition-colors">❮</button>
+                            <button onclick="nextPhoto()" aria-label="Next Photo" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/45 hover:bg-black/70 text-cream text-xs flex items-center justify-center cursor-pointer transition-colors">❯</button>
                         </div>
                         <div class="mt-3 flex justify-between items-center px-1">
                             <span class="font-script text-zinc-800 text-xl" data-i18n="forever">Forever & Always</span>
-                            <span class="font-cinzel text-zinc-500 text-[10px] tracking-widest">12/18/2026</span>
+                            <span class="font-cinzel text-zinc-500 text-[10px] tracking-widest">18.12.2026</span>
                         </div>
                     </div>
                 </div>
 
-                <p class="font-cinzel text-xs tracking-[0.2em] text-goldLight mt-6 uppercase" data-i18n="venue_name">
+                <p class="font-cinzel text-xs tracking-[0.2em] text-goldLight mt-5 uppercase" data-i18n="venue_name">
                     Al-Mushir Tantawi Mosque
                 </p>
                 <p class="font-sans text-[10px] tracking-widest text-cream/70 uppercase mt-1" data-i18n="venue_city">
                     Cairo, Egypt
                 </p>
 
-                <div class="absolute bottom-8 animate-bounce text-gold/60 text-xs">
+                <div class="mt-6 animate-bounce text-gold/60 text-xs">
                     <i class="fa-solid fa-chevron-down"></i>
                 </div>
             </section>
@@ -200,7 +203,7 @@
                 <h2 class="font-script text-4xl text-cream mb-1" data-i18n="countdown_heading">Countdown</h2>
                 <p class="font-serif italic text-xs text-gold/80 mb-8" data-i18n="countdown_sub">To the most special day of our lives</p>
 
-                <div class="grid grid-cols-4 gap-2 max-w-xs mx-auto">
+                <div class="grid grid-cols-4 gap-2 max-w-xs mx-auto" dir="ltr">
                     <div class="gold-border p-3 rounded-xl bg-burgundy/80">
                         <span id="timer-days" class="font-cinzel text-2xl font-bold text-cream block">00</span>
                         <span class="font-sans text-[9px] tracking-widest text-gold uppercase mt-1 block" data-i18n="days">Days</span>
@@ -222,15 +225,15 @@
 
             <!-- SECTION 3: VENUE -->
             <section class="py-14 px-6 text-center">
-                <p class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase mb-2" data-i18n="hall_name">The Fath hall</p>
+                <p class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase mb-2" data-i18n="hall_name">The Fath Hall</p>
                 <h2 class="font-serif text-3xl text-cream mb-1" data-i18n="venue_name">Al-Mushir Tantawi Mosque</h2>
-                <p class="font-sans text-xs text-cream/70 mb-6" data-i18n="venue_full">The Fath hall, Al-Mushir Tantawi Mosque, Cairo, Egypt</p>
+                <p class="font-sans text-xs text-cream/70 mb-6" data-i18n="venue_full">The Fath Hall, Al-Mushir Tantawi Mosque, Cairo, Egypt</p>
 
                 <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                    <a href="https://maps.google.com/?q=Al-Mushir+Tantawi+Mosque+Cairo, Egypt" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full border border-gold bg-gold/10 text-gold font-cinzel text-[11px] tracking-widest hover:bg-gold hover:text-burgundy-dark transition-all duration-300 flex items-center justify-center gap-2">
+                    <a href="https://maps.google.com/?q=Al-Mushir+Tantawi+Mosque+Cairo+Egypt" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full border border-gold bg-gold/10 text-gold font-cinzel text-[11px] tracking-widest hover:bg-gold hover:text-burgundy-dark transition-all duration-300 flex items-center justify-center gap-2">
                         <i class="fa-solid fa-location-dot"></i> <span data-i18n="directions">GET DIRECTIONS</span>
                     </a>
-                    <button onclick="addToCalendar()" class="px-6 py-3 rounded-full border border-cream/30 bg-white/5 text-cream font-cinzel text-[11px] tracking-widest hover:bg-white/10 transition-all duration-300 flex items-center justify-center gap-2">
+                    <button onclick="addToCalendar()" class="px-6 py-3 rounded-full border border-cream/30 bg-white/5 text-cream font-cinzel text-[11px] tracking-widest hover:bg-white/10 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-regular fa-calendar-plus"></i> <span data-i18n="calendar">ADD TO CALENDAR</span>
                     </button>
                 </div>
@@ -245,7 +248,7 @@
 
                 <div id="timeline-box" class="relative max-w-xs mx-auto border-l border-gold/30 pl-6 space-y-8">
                     <div class="relative group">
-                        <div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-burgundy border-2 border-gold flex items-center justify-center">
+                        <div class="timeline-dot absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-burgundy border-2 border-gold flex items-center justify-center">
                             <div class="w-1.5 h-1.5 rounded-full bg-gold"></div>
                         </div>
                         <span class="font-cinzel text-xl font-bold text-gold">16:00</span>
@@ -256,7 +259,7 @@
                     </div>
 
                     <div class="relative group">
-                        <div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-burgundy border-2 border-gold flex items-center justify-center">
+                        <div class="timeline-dot absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-burgundy border-2 border-gold flex items-center justify-center">
                             <div class="w-1.5 h-1.5 rounded-full bg-gold"></div>
                         </div>
                         <span class="font-cinzel text-xl font-bold text-gold">16:15</span>
@@ -267,18 +270,18 @@
                     </div>
 
                     <div class="relative group">
-                        <div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-burgundy border-2 border-gold flex items-center justify-center">
+                        <div class="timeline-dot absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-burgundy border-2 border-gold flex items-center justify-center">
                             <div class="w-1.5 h-1.5 rounded-full bg-gold"></div>
                         </div>
                         <span class="font-cinzel text-xl font-bold text-gold">16:45</span>
                         <h3 class="font-serif text-lg text-cream tracking-wide mt-0.5" data-i18n="t2b_title">Hospitality & Celebration</h3>
                         <p class="font-sans text-xs text-cream/70 leading-relaxed mt-1" data-i18n="t2b_desc">
-                          Continuing the joy with light refreshments and warm company.
+                            Continuing the joy with light refreshments and warm company.
                         </p>
                     </div>
 
                     <div class="relative group">
-                        <div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-burgundy border-2 border-gold flex items-center justify-center">
+                        <div class="timeline-dot absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-burgundy border-2 border-gold flex items-center justify-center">
                             <div class="w-1.5 h-1.5 rounded-full bg-gold"></div>
                         </div>
                         <span class="font-cinzel text-xl font-bold text-gold">17:15</span>
@@ -295,12 +298,12 @@
                 <h2 class="font-script text-5xl text-cream" data-i18n="story_heading">Our Love Story</h2>
                 <p class="font-serif italic text-xs text-gold/80 mb-10" data-i18n="story_sub">How it all began</p>
 
-                <div class="space-y-8 max-w-xs mx-auto text-center">
+                <div class="space-y-6 max-w-xs mx-auto text-center">
                     <div class="gold-border p-5 rounded-2xl bg-burgundy-dark/60">
                         <p class="font-cinzel text-xs text-gold font-semibold tracking-wider" data-i18n="s1_date">February 01, 2026</p>
-                        <h3 class="font-serif text-lg text-cream my-1" data-i18n="s1_title">THE Beginning</h3>
+                        <h3 class="font-serif text-lg text-cream my-1" data-i18n="s1_title">The Beginning</h3>
                         <p class="font-sans text-xs text-cream/70 leading-relaxed" data-i18n="s1_desc">
-                          The day I proposed and our official journey together began.
+                            The day I proposed and our official journey together began.
                         </p>
                     </div>
 
@@ -314,7 +317,7 @@
 
                     <div class="gold-border p-5 rounded-2xl bg-burgundy-dark/60">
                         <p class="font-cinzel text-xs text-gold font-semibold tracking-wider" data-i18n="s3_date">February 14, 2026</p>
-                        <h3 class="font-serif text-lg text-cream my-1" data-i18n="s3_title">THE ENGAGEMENT</h3>
+                        <h3 class="font-serif text-lg text-cream my-1" data-i18n="s3_title">The Engagement</h3>
                         <p class="font-sans text-xs text-cream/70 leading-relaxed" data-i18n="s3_desc">
                             We celebrated our engagement in a day filled with joy, love, and our closest family.
                         </p>
@@ -330,13 +333,36 @@
                 </div>
 
                 <div class="max-w-xs mx-auto space-y-3">
+                    <!-- FAQ 1 -->
                     <div class="border border-gold/25 rounded-xl bg-burgundy/60 overflow-hidden">
-                        <button onclick="toggleAccordion(1)" class="w-full p-4 text-left flex justify-between items-center font-sans text-xs text-cream font-medium">
+                        <button onclick="toggleAccordion(1)" class="w-full p-4 text-start flex justify-between items-center font-sans text-xs text-cream font-medium cursor-pointer">
                             <span data-i18n="q1">Is parking available at the mosque?</span>
-                            <i id="acc-icon-1" class="fa-solid fa-chevron-down text-gold text-[10px] transition-transform"></i>
+                            <i id="acc-icon-1" class="fa-solid fa-chevron-down text-gold text-[10px] transition-transform duration-300"></i>
                         </button>
-                        <div id="acc-content-1" class="accordion-content px-4 pb-4 font-sans text-xs text-cream/70" data-i18n="a1">
-                            Yes, the parking is available for all guests.
+                        <div id="acc-content-1" class="accordion-content px-4 font-sans text-xs text-cream/75 leading-relaxed" data-i18n="a1">
+                            Yes, dedicated parking is available for all guests at Al-Mushir Tantawi Mosque.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="border border-gold/25 rounded-xl bg-burgundy/60 overflow-hidden">
+                        <button onclick="toggleAccordion(2)" class="w-full p-4 text-start flex justify-between items-center font-sans text-xs text-cream font-medium cursor-pointer">
+                            <span data-i18n="q2">What time should we arrive?</span>
+                            <i id="acc-icon-2" class="fa-solid fa-chevron-down text-gold text-[10px] transition-transform duration-300"></i>
+                        </button>
+                        <div id="acc-content-2" class="accordion-content px-4 font-sans text-xs text-cream/75 leading-relaxed" data-i18n="a2">
+                            Please arrive by 3:45 PM so you can comfortably find your seat before the ceremony starts at 4:00 PM.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="border border-gold/25 rounded-xl bg-burgundy/60 overflow-hidden">
+                        <button onclick="toggleAccordion(3)" class="w-full p-4 text-start flex justify-between items-center font-sans text-xs text-cream font-medium cursor-pointer">
+                            <span data-i18n="q3">What is the dress code?</span>
+                            <i id="acc-icon-3" class="fa-solid fa-chevron-down text-gold text-[10px] transition-transform duration-300"></i>
+                        </button>
+                        <div id="acc-content-3" class="accordion-content px-4 font-sans text-xs text-cream/75 leading-relaxed" data-i18n="a3">
+                            Formal / Semi-formal attire appropriate for a mosque ceremony.
                         </div>
                     </div>
                 </div>
@@ -347,29 +373,26 @@
                 <h2 class="font-script text-5xl text-cream mb-1" data-i18n="wishes_heading">Send Your Wishes</h2>
                 <p class="font-cinzel text-[10px] tracking-widest text-gold mb-8" data-i18n="wishes_sub">LEAVE A WISH FOR THE COUPLE ✨</p>
 
-                <form onsubmit="handleWish(event)" class="max-w-xs mx-auto space-y-4 text-left mb-8">
+                <form onsubmit="handleWish(event)" class="max-w-xs mx-auto space-y-4 text-start mb-8">
                     <div>
-                        <label class="block font-sans text-[10px] text-cream/80 uppercase tracking-widest mb-1" data-i18n="label_name">Your Name</label>
-                        <input type="text" id="wish-name" required placeholder="e.g. Ahmed & Family" class="w-full px-4 py-2.5 rounded-xl bg-burgundy-dark/80 border border-gold/30 text-cream placeholder-cream/30 text-xs focus:outline-none focus:border-gold">
+                        <label for="wish-name" class="block font-sans text-[10px] text-cream/80 uppercase tracking-widest mb-1" data-i18n="label_name">Your Name</label>
+                        <input type="text" id="wish-name" maxlength="60" required placeholder="e.g. Ahmed & Family" class="w-full px-4 py-2.5 rounded-xl bg-burgundy-dark/80 border border-gold/30 text-cream placeholder-cream/30 text-xs focus:outline-none focus:border-gold">
                     </div>
 
                     <div>
-                        <label class="block font-sans text-[10px] text-cream/80 uppercase tracking-widest mb-1" data-i18n="label_wish">Your Congratulations / Wish</label>
-                        <textarea id="wish-text" required rows="3" placeholder="Write your heartfelt wishes here..." class="w-full px-4 py-2.5 rounded-xl bg-burgundy-dark/80 border border-gold/30 text-cream placeholder-cream/30 text-xs focus:outline-none focus:border-gold resize-none"></textarea>
+                        <label for="wish-text" class="block font-sans text-[10px] text-cream/80 uppercase tracking-widest mb-1" data-i18n="label_wish">Your Congratulations / Wish</label>
+                        <textarea id="wish-text" maxlength="350" required rows="3" placeholder="Write your heartfelt wishes here..." class="w-full px-4 py-2.5 rounded-xl bg-burgundy-dark/80 border border-gold/30 text-cream placeholder-cream/30 text-xs focus:outline-none focus:border-gold resize-none"></textarea>
                     </div>
 
-                    <button type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-gold via-goldLight to-gold text-burgundy-dark font-cinzel font-bold text-xs tracking-widest hover:opacity-90 transition-opacity shadow-lg" data-i18n="btn_send">
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-gold via-goldLight to-gold text-burgundy-dark font-cinzel font-bold text-xs tracking-widest hover:opacity-90 transition-opacity shadow-lg cursor-pointer" data-i18n="btn_send">
                         SEND WISH 💌
                     </button>
                 </form>
 
-                <div class="max-w-xs mx-auto text-left">
+                <div class="max-w-xs mx-auto text-start">
                     <h3 class="font-cinzel text-xs tracking-widest text-gold uppercase mb-3 text-center" data-i18n="recent_wishes">Recent Wishes</h3>
-                    <div id="wishes-container" class="space-y-3 max-h-60 overflow-y-auto pr-1">
-                        <div class="p-3 rounded-xl bg-burgundy-dark/50 border border-gold/25 text-xs">
-                            <p class="font-cinzel font-bold text-gold" data-i18n="sample_author">Sarah & Mahmoud</p>
-                            <p class="font-sans text-cream/80 mt-1" data-i18n="sample_wish">Mabrouk! Wishing you a lifetime of love and happiness together! 💍✨</p>
-                        </div>
+                    <div id="wishes-container" class="custom-scroll space-y-3 max-h-64 overflow-y-auto pe-1">
+                        <!-- Saved & Default Wishes Render Here -->
                     </div>
                 </div>
 
@@ -380,6 +403,7 @@
             </section>
         </div>
 
+        <!-- Toast Notification -->
         <div id="toast" class="absolute bottom-6 inset-x-6 z-50 bg-gold text-burgundy-dark font-cinzel text-xs font-semibold py-3 px-4 rounded-xl shadow-2xl text-center pointer-events-none opacity-0" data-i18n="toast_msg">
             Thank you! Your wish has been added to the guestbook. ✨
         </div>
@@ -389,11 +413,11 @@
     <script>
         const translations = {
             en: {
-                env_sub: "Your guests won't just open the invitation,<br>they'll experience it 🥹💍",
+                env_sub: "You are cordially invited to share in our joy<br>as we begin our forever together 💍✨",
                 env_tap: "TAP THE SEAL TO OPEN",
                 wedding: "Wedding",
                 couple_names: "Omar & Wafaa",
-                hero_names: 'Omar <span class="text-gold font-serif text-4xl">&</span> Wafaa',
+                hero_names: 'Omar <span class="text-gold font-serif text-3xl mx-1">&amp;</span> Wafaa',
                 event_date_short: "December 18, 2026",
                 event_date_upper: "DECEMBER 18, 2026",
                 invite_title: "We Joyfully Invite You To Our Wedding",
@@ -406,8 +430,8 @@
                 hours: "Hours",
                 mins: "Mins",
                 secs: "Secs",
-                hall_name: "The Fath hall",
-                venue_full: "The Fath hall, Al-Mushir Tantawi Mosque, Cairo, Egypt",
+                hall_name: "The Fath Hall",
+                venue_full: "The Fath Hall, Al-Mushir Tantawi Mosque, Cairo, Egypt",
                 directions: "GET DIRECTIONS",
                 calendar: "ADD TO CALENDAR",
                 timeline_heading: "Wedding Day",
@@ -422,18 +446,22 @@
                 story_heading: "Our Love Story",
                 story_sub: "How it all began",
                 s1_date: "February 01, 2026",
-                s1_title: "THE Beginning",
+                s1_title: "The Beginning",
                 s1_desc: "The day I proposed and our official journey together began.",
                 s2_date: "February 13, 2026",
                 s2_title: "Reciting Al-Fatiha",
                 s2_desc: "Surrounded by our families' blessings and warmth, we officially marked the beginning of our story.",
                 s3_date: "February 14, 2026",
-                s3_title: "THE ENGAGEMENT",
+                s3_title: "The Engagement",
                 s3_desc: "We celebrated our engagement in a day filled with joy, love, and our closest family.",
                 faq_heading: "Questions & Answers",
                 faq_sub: "Good to Know",
                 q1: "Is parking available at the mosque?",
-                a1: "Yes, the parking is available for all guests.",
+                a1: "Yes, dedicated parking is available for all guests at Al-Mushir Tantawi Mosque.",
+                q2: "What time should we arrive?",
+                a2: "Please arrive by 3:45 PM so you can comfortably find your seat before the ceremony starts at 4:00 PM.",
+                q3: "What is the dress code?",
+                a3: "Formal / Semi-formal attire appropriate for a mosque ceremony.",
                 wishes_heading: "Send Your Wishes",
                 wishes_sub: "LEAVE A WISH FOR THE COUPLE ✨",
                 label_name: "Your Name",
@@ -446,7 +474,7 @@
                 toast_msg: "Thank you! Your wish has been added to the guestbook. ✨"
             },
             ar: {
-                env_sub: "لن يفتح ضيوفك الدعوة فحسب،<br>بل سيعيشون تجربتها بكل لحظة 🥹💍",
+                env_sub: "يسرنا دعوتكم لمشاركتنا فرحتنا<br>في بداية حياتنا الجديدة معاً 💍✨",
                 env_tap: "اضغط على الختم للفتح",
                 wedding: "حفل زفاف",
                 couple_names: "عمر ووفاء",
@@ -463,8 +491,8 @@
                 hours: "ساعة",
                 mins: "دقيقة",
                 secs: "ثانية",
-                hall_name: "قاعة الفتاح",
-                venue_full: "قاعة الفتاح، مسجد المشير طنطاوي، القاهرة، مصر",
+                hall_name: "قاعة الفتح",
+                venue_full: "قاعة الفتح، مسجد المشير طنطاوي، القاهرة، مصر",
                 directions: "الاتجاهات والخريطة",
                 calendar: "إضافة للتقويم",
                 timeline_heading: "جدول يوم الفرح",
@@ -490,7 +518,11 @@
                 faq_heading: "الأسئلة الشائعة",
                 faq_sub: "معلومات تهمك",
                 q1: "هل تتوفر مواقف سيارات في المسجد؟",
-                a1: "نعم، تتوفر مواقف مخصصة للسيارات لجميع الضيوف.",
+                a1: "نعم، تتوفر مواقف مخصصة للسيارات لجميع الضيوف في مسجد المشير طنطاوي.",
+                q2: "ما هو موعد الحضور المناسب؟",
+                a2: "يفضل الحضور الساعة 3:45 عصراً قبل بدء المراسم الساعة 4:00 عصراً.",
+                q3: "هل يوجد زي محدد للحضور؟",
+                a3: "زي رسمي أو شبه رسمي أنيق يتناسب مع أجواء المسجد.",
                 wishes_heading: "سجل التهاني",
                 wishes_sub: "اترك تهنئة أو دعوة للعروسين ✨",
                 label_name: "الاسم",
@@ -511,6 +543,7 @@
             const htmlRoot = document.getElementById('html-root');
             const langBtnText = document.getElementById('lang-btn-text');
             const timelineBox = document.getElementById('timeline-box');
+            const timelineDots = document.querySelectorAll('.timeline-dot');
 
             if (currentLang === 'ar') {
                 htmlRoot.setAttribute('dir', 'rtl');
@@ -518,12 +551,20 @@
                 htmlRoot.classList.add('font-arabic');
                 langBtnText.innerText = 'English';
                 if (timelineBox) timelineBox.className = "relative max-w-xs mx-auto border-r border-gold/30 pr-6 space-y-8";
+                timelineDots.forEach(dot => {
+                    dot.classList.remove('-left-[32px]');
+                    dot.classList.add('-right-[32px]');
+                });
             } else {
                 htmlRoot.setAttribute('dir', 'ltr');
                 htmlRoot.setAttribute('lang', 'en');
                 htmlRoot.classList.remove('font-arabic');
                 langBtnText.innerText = 'العربية';
                 if (timelineBox) timelineBox.className = "relative max-w-xs mx-auto border-l border-gold/30 pl-6 space-y-8";
+                timelineDots.forEach(dot => {
+                    dot.classList.remove('-right-[32px]');
+                    dot.classList.add('-left-[32px]');
+                });
             }
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -537,8 +578,11 @@
             const textInput = document.getElementById('wish-text');
             if (nameInput) nameInput.placeholder = currentLang === 'ar' ? 'مثال: أحمد وعائلته' : 'e.g. Ahmed & Family';
             if (textInput) textInput.placeholder = currentLang === 'ar' ? 'اكتب تهنئتك أو دعوتك هنا...' : 'Write your heartfelt wishes here...';
+
+            renderWishes();
         }
 
+        // Photo Gallery
         const photos = [
             "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
             "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80",
@@ -558,47 +602,79 @@
 
         function updatePhoto() {
             const img = document.getElementById('polaroid-img');
-            if(img) {
+            if (img) {
                 img.style.opacity = '0';
                 setTimeout(() => {
                     img.src = photos[currentPhotoIdx];
                     img.style.opacity = '1';
-                }, 250);
+                }, 200);
             }
         }
 
+        // Envelope Open & Replay
         function openEnvelope() {
+            // Start audio immediately on user click gesture
+            startAudio();
+
             const envelopeScreen = document.getElementById('envelope-screen');
             const mainContent = document.getElementById('main-content');
             const floatingControls = document.getElementById('floating-controls');
             const topFlap = document.getElementById('top-flap');
             const innerPeek = document.getElementById('inner-card-peek');
 
-            if(topFlap) topFlap.style.transform = 'rotateX(180deg)';
+            if (topFlap) topFlap.style.transform = 'rotateX(180deg)';
 
             setTimeout(() => {
-                if(innerPeek) innerPeek.style.transform = 'translateY(-120px) scale(1.05)';
+                if (innerPeek) innerPeek.style.transform = 'translateY(-120px) scale(1.05)';
             }, 300);
 
             setTimeout(() => {
-                if(envelopeScreen) {
+                if (envelopeScreen) {
                     envelopeScreen.style.opacity = '0';
                     envelopeScreen.style.pointerEvents = 'none';
                 }
-                if(mainContent) mainContent.style.opacity = '1';
-                if(floatingControls) {
+                if (mainContent) mainContent.style.opacity = '1';
+                if (floatingControls) {
                     floatingControls.style.opacity = '1';
                     floatingControls.classList.remove('pointer-events-none');
                 }
-                startAudio();
             }, 900);
         }
 
-        const targetDate = new Date('December 18, 2026 16:00:00').getTime();
+        function replayEnvelope() {
+            const envelopeScreen = document.getElementById('envelope-screen');
+            const mainContent = document.getElementById('main-content');
+            const floatingControls = document.getElementById('floating-controls');
+            const topFlap = document.getElementById('top-flap');
+            const innerPeek = document.getElementById('inner-card-peek');
+
+            if (topFlap) topFlap.style.transform = 'rotateX(0deg)';
+            if (innerPeek) innerPeek.style.transform = 'translateY(0) scale(1)';
+            if (mainContent) {
+                mainContent.scrollTop = 0;
+                mainContent.style.opacity = '0';
+            }
+            if (floatingControls) {
+                floatingControls.style.opacity = '0';
+                floatingControls.classList.add('pointer-events-none');
+            }
+            if (envelopeScreen) {
+                envelopeScreen.style.opacity = '1';
+                envelopeScreen.style.pointerEvents = 'auto';
+            }
+        }
+
+        // Countdown Timer (Cairo Time UTC+2)
+        const targetDate = new Date('2026-12-18T16:00:00+02:00').getTime();
 
         function updateCountdown() {
             const now = new Date().getTime();
             const distance = targetDate - now;
+
+            const dEl = document.getElementById('timer-days');
+            const hEl = document.getElementById('timer-hours');
+            const mEl = document.getElementById('timer-mins');
+            const sEl = document.getElementById('timer-secs');
 
             if (distance > 0) {
                 const days = Math.floor(distance / (1000 * 60 * 60 * 24));
@@ -606,24 +682,25 @@
                 const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
                 const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-                const dEl = document.getElementById('timer-days');
-                const hEl = document.getElementById('timer-hours');
-                const mEl = document.getElementById('timer-mins');
-                const sEl = document.getElementById('timer-secs');
-
-                if(dEl) dEl.innerText = String(days).padStart(2, '0');
-                if(hEl) hEl.innerText = String(hours).padStart(2, '0');
-                if(mEl) mEl.innerText = String(minutes).padStart(2, '0');
-                if(sEl) sEl.innerText = String(seconds).padStart(2, '0');
+                if (dEl) dEl.innerText = String(days).padStart(2, '0');
+                if (hEl) hEl.innerText = String(hours).padStart(2, '0');
+                if (mEl) mEl.innerText = String(minutes).padStart(2, '0');
+                if (sEl) sEl.innerText = String(seconds).padStart(2, '0');
+            } else {
+                if (dEl) dEl.innerText = '00';
+                if (hEl) hEl.innerText = '00';
+                if (mEl) mEl.innerText = '00';
+                if (sEl) sEl.innerText = '00';
             }
         }
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
+        // Accordion FAQ
         function toggleAccordion(id) {
             const content = document.getElementById(`acc-content-${id}`);
             const icon = document.getElementById(`acc-icon-${id}`);
-            if(!content) return;
+            if (!content) return;
             const isOpen = content.classList.contains('open');
 
             document.querySelectorAll('.accordion-content').forEach(el => el.classList.remove('open'));
@@ -631,50 +708,108 @@
 
             if (!isOpen) {
                 content.classList.add('open');
-                if(icon) icon.style.transform = 'rotate(180deg)';
+                if (icon) icon.style.transform = 'rotate(180deg)';
             }
         }
 
+        // Add to Calendar (.ics)
         function addToCalendar() {
             const title = "Omar & Wafaa's Wedding";
             const details = "Join us to celebrate the wedding of Omar and Wafaa at Al-Mushir Tantawi Mosque, Cairo!";
-            const location = "The Fath hall, Al-Mushir Tantawi Mosque, Cairo, Egypt";
+            const location = "The Fath Hall, Al-Mushir Tantawi Mosque, Cairo, Egypt";
+            // December 18, 2026 16:00 - 17:15 Cairo Time (UTC+2 -> 14:00Z - 15:15Z)
             const startDate = "20261218T140000Z";
             const endDate = "20261218T151500Z";
 
-            const icsContent = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${title}\nDESCRIPTION:${details}\nLOCATION:${location}\nDTSTART:${startDate}\nDTEND:${endDate}\nEND:VEVENT\nEND:VCALENDAR`;
-            
+            const icsContent = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//Omar & Wafaa Wedding//EN",
+                "BEGIN:VEVENT",
+                `UID:omar-wafaa-20261218@wedding.invite`,
+                `DTSTAMP:20261201T120000Z`,
+                `SUMMARY:${title}`,
+                `DESCRIPTION:${details}`,
+                `LOCATION:${location}`,
+                `DTSTART:${startDate}`,
+                `DTEND:${endDate}`,
+                "END:VEVENT",
+                "END:VCALENDAR"
+            ].join("\r\n");
+
             const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = window.URL.createObjectURL(blob);
             const link = document.createElement('a');
-            link.href = window.URL.createObjectURL(blob);
+            link.href = url;
             link.setAttribute('download', 'omar-wafaa-wedding.ics');
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Wishes with LocalStorage Persistence
+        const STORAGE_KEY = 'omar_wafaa_wishes_v1';
+
+        function getSavedWishes() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveWish(name, text) {
+            try {
+                const wishes = getSavedWishes();
+                wishes.unshift({ name, text });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+            } catch (e) {
+                console.warn("Storage unavailable");
+            }
+        }
+
+        function renderWishes() {
+            const container = document.getElementById('wishes-container');
+            if (!container) return;
+
+            const saved = getSavedWishes();
+            const defaultAuthor = translations[currentLang].sample_author;
+            const defaultWish = translations[currentLang].sample_wish;
+
+            let html = saved.map(item => `
+                <div class="p-3 rounded-xl bg-burgundy-dark/50 border border-gold/25 text-xs">
+                    <p class="font-cinzel font-bold text-gold">${escapeHtml(item.name)}</p>
+                    <p class="font-sans text-cream/85 mt-1 leading-relaxed">${escapeHtml(item.text)}</p>
+                </div>
+            `).join('');
+
+            html += `
+                <div class="p-3 rounded-xl bg-burgundy-dark/50 border border-gold/25 text-xs">
+                    <p class="font-cinzel font-bold text-gold">${escapeHtml(defaultAuthor)}</p>
+                    <p class="font-sans text-cream/85 mt-1 leading-relaxed">${escapeHtml(defaultWish)}</p>
+                </div>
+            `;
+
+            container.innerHTML = html;
         }
 
         function handleWish(event) {
             event.preventDefault();
             const nameInput = document.getElementById('wish-name');
             const textInput = document.getElementById('wish-text');
-            const wishesContainer = document.getElementById('wishes-container');
+            if (!nameInput || !textInput) return;
 
-            if(!nameInput || !textInput || !wishesContainer) return;
+            const name = nameInput.value.trim();
+            const text = textInput.value.trim();
+            if (!name || !text) return;
 
-            const name = nameInput.value;
-            const text = textInput.value;
-
-            const wishCard = document.createElement('div');
-            wishCard.className = 'p-3 rounded-xl bg-burgundy-dark/50 border border-gold/25 text-xs';
-            wishCard.innerHTML = `
-                <p class="font-cinzel font-bold text-gold">${escapeHtml(name)}</p>
-                <p class="font-sans text-cream/80 mt-1">${escapeHtml(text)}</p>
-            `;
-
-            wishesContainer.prepend(wishCard);
+            saveWish(name, text);
+            renderWishes();
 
             const toast = document.getElementById('toast');
-            if(toast) {
+            if (toast) {
                 toast.classList.add('show');
                 setTimeout(() => {
                     toast.classList.remove('show');
@@ -685,9 +820,18 @@
         }
 
         function escapeHtml(str) {
-            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
         }
 
+        // Initial wishes load
+        renderWishes();
+
+        // Ambient Gentle Piano-like Synthesizer
         let audioCtx = null;
         let isPlaying = false;
         let timerId = null;
@@ -695,36 +839,45 @@
         function startAudio() {
             if (isPlaying) return;
             try {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+
+                audioCtx = new AudioContextClass();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
                 isPlaying = true;
+
                 const icon = document.getElementById('music-icon');
-                if(icon) icon.className = 'fa-solid fa-volume-high text-xs';
-                
+                if (icon) icon.className = 'fa-solid fa-volume-high text-xs';
+
                 const chords = [
-                    [261.63, 329.63, 392.00, 493.88],
-                    [220.00, 261.63, 329.63, 392.00],
-                    [174.61, 220.00, 261.63, 329.63]
+                    [261.63, 329.63, 392.00], // C major
+                    [220.00, 261.63, 329.63], // A minor
+                    [174.61, 220.00, 261.63], // F major
+                    [196.00, 246.94, 293.66]  // G major
                 ];
                 let step = 0;
 
                 function playChord() {
                     if (!isPlaying || !audioCtx) return;
                     const chord = chords[step % chords.length];
-                    chord.forEach(freq => {
+                    chord.forEach((freq, idx) => {
                         const osc = audioCtx.createOscillator();
                         const gain = audioCtx.createGain();
-                        osc.type = 'sine';
-                        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                        
-                        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-                        gain.gain.exponentialRampToValueAtTime(0.03, audioCtx.currentTime + 0.8);
-                        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 3.8);
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.12);
+
+                        const startTime = audioCtx.currentTime + idx * 0.12;
+                        gain.gain.setValueAtTime(0.0001, startTime);
+                        gain.gain.exponentialRampToValueAtTime(0.018, startTime + 0.6);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 3.6);
 
                         osc.connect(gain);
                         gain.connect(audioCtx.destination);
 
-                        osc.start();
-                        osc.stop(audioCtx.currentTime + 4.0);
+                        osc.start(startTime);
+                        osc.stop(startTime + 3.8);
                     });
                     step++;
                 }
@@ -732,7 +885,7 @@
                 playChord();
                 timerId = setInterval(playChord, 4000);
             } catch (e) {
-                console.log("Audio autoplay restricted");
+                console.log("Audio playback unavailable:", e);
             }
         }
 
@@ -741,8 +894,11 @@
             if (isPlaying) {
                 isPlaying = false;
                 if (timerId) clearInterval(timerId);
-                if (audioCtx) audioCtx.close();
-                if(icon) icon.className = 'fa-solid fa-volume-xmark text-xs';
+                if (audioCtx) {
+                    audioCtx.close();
+                    audioCtx = null;
+                }
+                if (icon) icon.className = 'fa-solid fa-volume-xmark text-xs';
             } else {
                 startAudio();
             }
