@@ -845,17 +845,15 @@
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // ضع بيانات مشروعك من Firebase Console هنا
         const firebaseConfig = {
-            apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-            projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_PROJECT_ID.appspot.com",
-            messagingSenderId: "YOUR_SENDER_ID",
-            appId: "YOUR_APP_ID"
+            apiKey: "AIzaSyAe_aegS9DPQYBqwkBulC-Yijo9NoywLBQ",
+            authDomain: "omar---wafaa.firebaseapp.com",
+            projectId: "omar---wafaa",
+            storageBucket: "omar---wafaa.firebasestorage.app",
+            messagingSenderId: "1015199646759",
+            appId: "1:1015199646759:web:053469903203f1aa32fa02"
         };
 
-        const isConfigured = !Object.values(firebaseConfig).some(v => String(v).startsWith("YOUR_"));
         let latestWishes = [];
 
         function renderSharedWishes(wishesList) {
@@ -884,67 +882,57 @@
 
         window.refreshWishesUI = () => renderSharedWishes(latestWishes);
 
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const wishesRef = collection(db, "wishes");
+        const q = query(wishesRef, orderBy("createdAt", "desc"));
+
+        onSnapshot(q, (snapshot) => {
+            latestWishes = snapshot.docs.map(doc => doc.data());
+            renderSharedWishes(latestWishes);
+        }, (error) => {
+            console.error("Error loading wishes:", error);
+            renderSharedWishes([]);
+        });
+
         const form = document.getElementById('wish-form');
         const submitBtn = document.getElementById('wish-submit-btn');
 
-        if (!isConfigured) {
-            renderSharedWishes([]);
-            form?.addEventListener('submit', (e) => {
-                e.preventDefault();
+        form?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('wish-name');
+            const textInput = document.getElementById('wish-text');
+            if (!nameInput || !textInput) return;
+
+            const name = nameInput.value.trim();
+            const text = textInput.value.trim();
+            if (!name || !text) return;
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.7';
+            }
+
+            try {
+                await addDoc(wishesRef, {
+                    name,
+                    text,
+                    createdAt: serverTimestamp()
+                });
+                form.reset();
+                showToast();
+            } catch (err) {
+                console.error("Error saving wish:", err);
                 alert(currentLang === 'ar'
-                    ? 'يرجى وضع بيانات FirebaseConfig أولاً حتى يرى كل الضيوف التهاني.'
-                    : 'Please add your Firebase config first so all guests can see wishes.');
-            });
-        } else {
-            const app = initializeApp(firebaseConfig);
-            const db = getFirestore(app);
-            const wishesRef = collection(db, "wishes");
-            const q = query(wishesRef, orderBy("createdAt", "desc"));
-
-            onSnapshot(q, (snapshot) => {
-                latestWishes = snapshot.docs.map(doc => doc.data());
-                renderSharedWishes(latestWishes);
-            }, (error) => {
-                console.error("Error loading wishes:", error);
-                renderSharedWishes([]);
-            });
-
-            form?.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const nameInput = document.getElementById('wish-name');
-                const textInput = document.getElementById('wish-text');
-                if (!nameInput || !textInput) return;
-
-                const name = nameInput.value.trim();
-                const text = textInput.value.trim();
-                if (!name || !text) return;
-
+                    ? 'تعذر إرسال التهنئة حالياً، تأكد من إنشاء Firestore Database في Firebase.'
+                    : 'Could not send wish right now. Please make sure Firestore Database is created.');
+            } finally {
                 if (submitBtn) {
-                    submitBtn.disabled = true;
-                    submitBtn.style.opacity = '0.7';
+                    submitBtn.disabled = false;
+                    submitBtn.style.opacity = '1';
                 }
-
-                try {
-                    await addDoc(wishesRef, {
-                        name,
-                        text,
-                        createdAt: serverTimestamp()
-                    });
-                    form.reset();
-                    showToast();
-                } catch (err) {
-                    console.error("Error saving wish:", err);
-                    alert(currentLang === 'ar'
-                        ? 'تعذر إرسال التهنئة حالياً، حاول مرة أخرى.'
-                        : 'Could not send wish right now. Please try again.');
-                } finally {
-                    if (submitBtn) {
-                        submitBtn.disabled = false;
-                        submitBtn.style.opacity = '1';
-                    }
-                }
-            });
-        }
+            }
+        });
     </script>
 </body>
 </html>
