@@ -930,8 +930,8 @@
             } catch (err) {
                 console.error("Error saving wish:", err);
                 alert(currentLang === 'ar'
-                    ? 'تعذر إرسال التهنئة حالياً، تأكد من إنشاء Firestore Database في Firebase.'
-                    : 'Could not send wish right now. Please make sure Firestore Database is created.');
+                    ? 'تعذر إرسال التهنئة حالياً، تأكد من إكمال إنشاء Firestore Database واختيار Test mode.'
+                    : 'Could not send wish right now. Please make sure Firestore Database is created in Test mode.');
             } finally {
                 if (submitBtn) {
                     submitBtn.disabled = false;
