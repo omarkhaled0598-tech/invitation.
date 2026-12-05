@@ -333,7 +333,6 @@
                 </div>
 
                 <div class="max-w-xs mx-auto space-y-3">
-                    <!-- FAQ 1 -->
                     <div class="border border-gold/25 rounded-xl bg-burgundy/60 overflow-hidden">
                         <button onclick="toggleAccordion(1)" class="w-full p-4 text-start flex justify-between items-center font-sans text-xs text-cream font-medium cursor-pointer">
                             <span data-i18n="q1">Is parking available at the mosque?</span>
@@ -344,7 +343,6 @@
                         </div>
                     </div>
 
-                    <!-- FAQ 2 -->
                     <div class="border border-gold/25 rounded-xl bg-burgundy/60 overflow-hidden">
                         <button onclick="toggleAccordion(2)" class="w-full p-4 text-start flex justify-between items-center font-sans text-xs text-cream font-medium cursor-pointer">
                             <span data-i18n="q2">What time should we arrive?</span>
@@ -355,7 +353,6 @@
                         </div>
                     </div>
 
-                    <!-- FAQ 3 -->
                     <div class="border border-gold/25 rounded-xl bg-burgundy/60 overflow-hidden">
                         <button onclick="toggleAccordion(3)" class="w-full p-4 text-start flex justify-between items-center font-sans text-xs text-cream font-medium cursor-pointer">
                             <span data-i18n="q3">What is the dress code?</span>
@@ -373,7 +370,7 @@
                 <h2 class="font-script text-5xl text-cream mb-1" data-i18n="wishes_heading">Send Your Wishes</h2>
                 <p class="font-cinzel text-[10px] tracking-widest text-gold mb-8" data-i18n="wishes_sub">LEAVE A WISH FOR THE COUPLE ✨</p>
 
-                <form onsubmit="handleWish(event)" class="max-w-xs mx-auto space-y-4 text-start mb-8">
+                <form id="wish-form" class="max-w-xs mx-auto space-y-4 text-start mb-8">
                     <div>
                         <label for="wish-name" class="block font-sans text-[10px] text-cream/80 uppercase tracking-widest mb-1" data-i18n="label_name">Your Name</label>
                         <input type="text" id="wish-name" maxlength="60" required placeholder="e.g. Ahmed & Family" class="w-full px-4 py-2.5 rounded-xl bg-burgundy-dark/80 border border-gold/30 text-cream placeholder-cream/30 text-xs focus:outline-none focus:border-gold">
@@ -384,7 +381,7 @@
                         <textarea id="wish-text" maxlength="350" required rows="3" placeholder="Write your heartfelt wishes here..." class="w-full px-4 py-2.5 rounded-xl bg-burgundy-dark/80 border border-gold/30 text-cream placeholder-cream/30 text-xs focus:outline-none focus:border-gold resize-none"></textarea>
                     </div>
 
-                    <button type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-gold via-goldLight to-gold text-burgundy-dark font-cinzel font-bold text-xs tracking-widest hover:opacity-90 transition-opacity shadow-lg cursor-pointer" data-i18n="btn_send">
+                    <button type="submit" id="wish-submit-btn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-gold via-goldLight to-gold text-burgundy-dark font-cinzel font-bold text-xs tracking-widest hover:opacity-90 transition-opacity shadow-lg cursor-pointer" data-i18n="btn_send">
                         SEND WISH 💌
                     </button>
                 </form>
@@ -392,7 +389,7 @@
                 <div class="max-w-xs mx-auto text-start">
                     <h3 class="font-cinzel text-xs tracking-widest text-gold uppercase mb-3 text-center" data-i18n="recent_wishes">Recent Wishes</h3>
                     <div id="wishes-container" class="custom-scroll space-y-3 max-h-64 overflow-y-auto pe-1">
-                        <!-- Saved & Default Wishes Render Here -->
+                        <!-- Public Wishes from Firestore Render Here -->
                     </div>
                 </div>
 
@@ -409,7 +406,7 @@
         </div>
     </div>
 
-    <!-- JavaScript Logic -->
+    <!-- UI & Invitation Logic -->
     <script>
         const translations = {
             en: {
@@ -579,10 +576,11 @@
             if (nameInput) nameInput.placeholder = currentLang === 'ar' ? 'مثال: أحمد وعائلته' : 'e.g. Ahmed & Family';
             if (textInput) textInput.placeholder = currentLang === 'ar' ? 'اكتب تهنئتك أو دعوتك هنا...' : 'Write your heartfelt wishes here...';
 
-            renderWishes();
+            if (typeof window.refreshWishesUI === 'function') {
+                window.refreshWishesUI();
+            }
         }
 
-        // Photo Gallery
         const photos = [
             "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
             "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80",
@@ -611,9 +609,7 @@
             }
         }
 
-        // Envelope Open & Replay
         function openEnvelope() {
-            // Start audio immediately on user click gesture
             startAudio();
 
             const envelopeScreen = document.getElementById('envelope-screen');
@@ -664,7 +660,6 @@
             }
         }
 
-        // Countdown Timer (Cairo Time UTC+2)
         const targetDate = new Date('2026-12-18T16:00:00+02:00').getTime();
 
         function updateCountdown() {
@@ -696,7 +691,6 @@
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
-        // Accordion FAQ
         function toggleAccordion(id) {
             const content = document.getElementById(`acc-content-${id}`);
             const icon = document.getElementById(`acc-icon-${id}`);
@@ -712,12 +706,10 @@
             }
         }
 
-        // Add to Calendar (.ics)
         function addToCalendar() {
             const title = "Omar & Wafaa's Wedding";
             const details = "Join us to celebrate the wedding of Omar and Wafaa at Al-Mushir Tantawi Mosque, Cairo!";
             const location = "The Fath Hall, Al-Mushir Tantawi Mosque, Cairo, Egypt";
-            // December 18, 2026 16:00 - 17:15 Cairo Time (UTC+2 -> 14:00Z - 15:15Z)
             const startDate = "20261218T140000Z";
             const endDate = "20261218T151500Z";
 
@@ -726,8 +718,8 @@
                 "VERSION:2.0",
                 "PRODID:-//Omar & Wafaa Wedding//EN",
                 "BEGIN:VEVENT",
-                `UID:omar-wafaa-20261218@wedding.invite`,
-                `DTSTAMP:20261201T120000Z`,
+                "UID:omar-wafaa-20261218@wedding.invite",
+                "DTSTAMP:20261201T120000Z",
                 `SUMMARY:${title}`,
                 `DESCRIPTION:${details}`,
                 `LOCATION:${location}`,
@@ -748,77 +740,6 @@
             window.URL.revokeObjectURL(url);
         }
 
-        // Wishes with LocalStorage Persistence
-        const STORAGE_KEY = 'omar_wafaa_wishes_v1';
-
-        function getSavedWishes() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                return raw ? JSON.parse(raw) : [];
-            } catch (e) {
-                return [];
-            }
-        }
-
-        function saveWish(name, text) {
-            try {
-                const wishes = getSavedWishes();
-                wishes.unshift({ name, text });
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
-            } catch (e) {
-                console.warn("Storage unavailable");
-            }
-        }
-
-        function renderWishes() {
-            const container = document.getElementById('wishes-container');
-            if (!container) return;
-
-            const saved = getSavedWishes();
-            const defaultAuthor = translations[currentLang].sample_author;
-            const defaultWish = translations[currentLang].sample_wish;
-
-            let html = saved.map(item => `
-                <div class="p-3 rounded-xl bg-burgundy-dark/50 border border-gold/25 text-xs">
-                    <p class="font-cinzel font-bold text-gold">${escapeHtml(item.name)}</p>
-                    <p class="font-sans text-cream/85 mt-1 leading-relaxed">${escapeHtml(item.text)}</p>
-                </div>
-            `).join('');
-
-            html += `
-                <div class="p-3 rounded-xl bg-burgundy-dark/50 border border-gold/25 text-xs">
-                    <p class="font-cinzel font-bold text-gold">${escapeHtml(defaultAuthor)}</p>
-                    <p class="font-sans text-cream/85 mt-1 leading-relaxed">${escapeHtml(defaultWish)}</p>
-                </div>
-            `;
-
-            container.innerHTML = html;
-        }
-
-        function handleWish(event) {
-            event.preventDefault();
-            const nameInput = document.getElementById('wish-name');
-            const textInput = document.getElementById('wish-text');
-            if (!nameInput || !textInput) return;
-
-            const name = nameInput.value.trim();
-            const text = textInput.value.trim();
-            if (!name || !text) return;
-
-            saveWish(name, text);
-            renderWishes();
-
-            const toast = document.getElementById('toast');
-            if (toast) {
-                toast.classList.add('show');
-                setTimeout(() => {
-                    toast.classList.remove('show');
-                }, 3500);
-            }
-
-            event.target.reset();
-        }
-
         function escapeHtml(str) {
             return String(str)
                 .replace(/&/g, "&amp;")
@@ -828,10 +749,16 @@
                 .replace(/'/g, "&#039;");
         }
 
-        // Initial wishes load
-        renderWishes();
+        function showToast() {
+            const toast = document.getElementById('toast');
+            if (toast) {
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3500);
+            }
+        }
 
-        // Ambient Gentle Piano-like Synthesizer
         let audioCtx = null;
         let isPlaying = false;
         let timerId = null;
@@ -852,10 +779,10 @@
                 if (icon) icon.className = 'fa-solid fa-volume-high text-xs';
 
                 const chords = [
-                    [261.63, 329.63, 392.00], // C major
-                    [220.00, 261.63, 329.63], // A minor
-                    [174.61, 220.00, 261.63], // F major
-                    [196.00, 246.94, 293.66]  // G major
+                    [261.63, 329.63, 392.00],
+                    [220.00, 261.63, 329.63],
+                    [174.61, 220.00, 261.63],
+                    [196.00, 246.94, 293.66]
                 ];
                 let step = 0;
 
@@ -902,6 +829,121 @@
             } else {
                 startAudio();
             }
+        }
+    </script>
+
+    <!-- Firebase Firestore Shared Guestbook -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            onSnapshot,
+            query,
+            orderBy,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // ضع بيانات مشروعك من Firebase Console هنا
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        const isConfigured = !Object.values(firebaseConfig).some(v => String(v).startsWith("YOUR_"));
+        let latestWishes = [];
+
+        function renderSharedWishes(wishesList) {
+            const container = document.getElementById('wishes-container');
+            if (!container) return;
+
+            const defaultAuthor = translations[currentLang].sample_author;
+            const defaultWish = translations[currentLang].sample_wish;
+
+            const itemsHtml = wishesList.map(item => `
+                <div class="p-3 rounded-xl bg-burgundy-dark/50 border border-gold/25 text-xs">
+                    <p class="font-cinzel font-bold text-gold">${escapeHtml(item.name || '')}</p>
+                    <p class="font-sans text-cream/85 mt-1 leading-relaxed">${escapeHtml(item.text || '')}</p>
+                </div>
+            `).join('');
+
+            const sampleHtml = `
+                <div class="p-3 rounded-xl bg-burgundy-dark/50 border border-gold/25 text-xs">
+                    <p class="font-cinzel font-bold text-gold">${escapeHtml(defaultAuthor)}</p>
+                    <p class="font-sans text-cream/85 mt-1 leading-relaxed">${escapeHtml(defaultWish)}</p>
+                </div>
+            `;
+
+            container.innerHTML = itemsHtml + sampleHtml;
+        }
+
+        window.refreshWishesUI = () => renderSharedWishes(latestWishes);
+
+        const form = document.getElementById('wish-form');
+        const submitBtn = document.getElementById('wish-submit-btn');
+
+        if (!isConfigured) {
+            renderSharedWishes([]);
+            form?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert(currentLang === 'ar'
+                    ? 'يرجى وضع بيانات FirebaseConfig أولاً حتى يرى كل الضيوف التهاني.'
+                    : 'Please add your Firebase config first so all guests can see wishes.');
+            });
+        } else {
+            const app = initializeApp(firebaseConfig);
+            const db = getFirestore(app);
+            const wishesRef = collection(db, "wishes");
+            const q = query(wishesRef, orderBy("createdAt", "desc"));
+
+            onSnapshot(q, (snapshot) => {
+                latestWishes = snapshot.docs.map(doc => doc.data());
+                renderSharedWishes(latestWishes);
+            }, (error) => {
+                console.error("Error loading wishes:", error);
+                renderSharedWishes([]);
+            });
+
+            form?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const nameInput = document.getElementById('wish-name');
+                const textInput = document.getElementById('wish-text');
+                if (!nameInput || !textInput) return;
+
+                const name = nameInput.value.trim();
+                const text = textInput.value.trim();
+                if (!name || !text) return;
+
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.style.opacity = '0.7';
+                }
+
+                try {
+                    await addDoc(wishesRef, {
+                        name,
+                        text,
+                        createdAt: serverTimestamp()
+                    });
+                    form.reset();
+                    showToast();
+                } catch (err) {
+                    console.error("Error saving wish:", err);
+                    alert(currentLang === 'ar'
+                        ? 'تعذر إرسال التهنئة حالياً، حاول مرة أخرى.'
+                        : 'Could not send wish right now. Please try again.');
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.style.opacity = '1';
+                    }
+                }
+            });
         }
     </script>
 </body>
