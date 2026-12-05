@@ -835,6 +835,7 @@
     <!-- Firebase Firestore Shared Guestbook -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
         import {
             getFirestore,
             collection,
@@ -851,8 +852,18 @@
             projectId: "omar---wafaa",
             storageBucket: "omar---wafaa.firebasestorage.app",
             messagingSenderId: "1015199646759",
-            appId: "1:1015199646759:web:053469903203f1aa32fa02"
+            appId: "1:1015199646759:web:053469903203f1aa32fa02",
+            measurementId: "G-BZQ5XZTX1V"
         };
+
+        const app = initializeApp(firebaseConfig);
+        if (typeof window !== "undefined" && location.protocol.startsWith("http")) {
+            try { getAnalytics(app); } catch (e) {}
+        }
+
+        const db = getFirestore(app);
+        const wishesRef = collection(db, "wishes");
+        const q = query(wishesRef, orderBy("createdAt", "desc"));
 
         let latestWishes = [];
 
@@ -881,11 +892,6 @@
         }
 
         window.refreshWishesUI = () => renderSharedWishes(latestWishes);
-
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const wishesRef = collection(db, "wishes");
-        const q = query(wishesRef, orderBy("createdAt", "desc"));
 
         onSnapshot(q, (snapshot) => {
             latestWishes = snapshot.docs.map(doc => doc.data());
