@@ -17,17 +17,17 @@
             theme: {
                 extend: {
                     colors: {
-                        cappuccino: {
-                            DEFAULT: '#8B5E3C',
-                            dark: '#6F472B',
-                            light: '#A4734E',
-                            deep: '#53331C'
+                        milktea: {
+                            DEFAULT: '#A67B5B',
+                            dark: '#8D6446',
+                            light: '#B98F6F',
+                            deep: '#6E4C34'
                         },
                         milk: '#FFFDF9',
-                        foam: '#F3E5D0',
-                        latte: '#D7B996',
-                        gold: '#E5BA64',
-                        goldLight: '#F9E6B8'
+                        foam: '#F6EADF',
+                        latte: '#E2CEB9',
+                        gold: '#E7BD68',
+                        goldLight: '#FBEBC4'
                     },
                     fontFamily: {
                         serif: ['Playfair Display', 'serif'],
@@ -48,8 +48,8 @@
     <style>
         html { scroll-behavior: smooth; }
         .custom-scroll::-webkit-scrollbar { width: 5px; }
-        .custom-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,0.18); }
-        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(243, 229, 208, 0.5); border-radius: 4px; }
+        .custom-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,0.15); }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(246, 234, 223, 0.55); border-radius: 4px; }
 
         .envelope-flap { clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%); }
         .envelope-top-flap {
@@ -59,14 +59,14 @@
         }
 
         @keyframes sealPulse {
-            0%, 100% { transform: scale(1); box-shadow: 0 0 16px rgba(139, 94, 60, 0.6); }
-            50% { transform: scale(1.05); box-shadow: 0 0 26px rgba(249, 230, 184, 0.85); }
+            0%, 100% { transform: scale(1); box-shadow: 0 0 16px rgba(166, 123, 91, 0.6); }
+            50% { transform: scale(1.05); box-shadow: 0 0 26px rgba(251, 235, 196, 0.9); }
         }
         .wax-seal-pulse { animation: sealPulse 2.5s infinite ease-in-out; }
 
         .gold-border {
             border: 1px solid transparent;
-            background-image: linear-gradient(#8B5E3C, #8B5E3C), linear-gradient(135deg, #f9e6b8, #e5ba64, #c99a42);
+            background-image: linear-gradient(#A67B5B, #A67B5B), linear-gradient(135deg, #fbebc4, #e7bd68, #cfa149);
             background-origin: border-box;
             background-clip: padding-box, border-box;
         }
@@ -89,55 +89,55 @@
             transition: transform 0.4s ease, opacity 0.4s ease;
         }
         #toast.show { transform: translateY(0); opacity: 1; }
-        .polaroid-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45), 0 8px 10px -6px rgba(0, 0, 0, 0.45); }
+        .polaroid-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.4); }
     </style>
 </head>
 <body class="bg-zinc-950 text-milk font-sans min-h-[100dvh] flex items-center justify-center p-0 md:p-6">
 
     <!-- Main Container -->
-    <div class="relative w-full max-w-[480px] h-[100dvh] md:h-[90dvh] md:max-h-[900px] bg-cappuccino rounded-none md:rounded-[36px] shadow-[0_20px_60px_rgba(0,0,0,0.85)] overflow-hidden border-0 md:border border-foam/40 flex flex-col">
+    <div class="relative w-full max-w-[480px] h-[100dvh] md:h-[90dvh] md:max-h-[900px] bg-milktea rounded-none md:rounded-[36px] shadow-[0_20px_60px_rgba(0,0,0,0.85)] overflow-hidden border-0 md:border border-foam/45 flex flex-col">
         
         <!-- Sticky Controls -->
         <div id="floating-controls" class="absolute top-4 inset-x-4 z-40 flex justify-between items-center opacity-0 transition-opacity duration-700 pointer-events-none">
-            <button onclick="toggleLanguage()" class="bg-cappuccino-deep/75 backdrop-blur-md border border-foam/45 rounded-full px-3.5 py-1.5 text-[11px] font-cinzel text-milk flex items-center gap-1.5 shadow-lg hover:scale-105 transition-transform pointer-events-auto cursor-pointer">
+            <button onclick="toggleLanguage()" class="bg-milktea-deep/75 backdrop-blur-md border border-foam/50 rounded-full px-3.5 py-1.5 text-[11px] font-cinzel text-milk flex items-center gap-1.5 shadow-lg hover:scale-105 transition-transform pointer-events-auto cursor-pointer">
                 <i class="fa-solid fa-globe text-xs text-goldLight"></i>
                 <span id="lang-btn-text">العربية</span>
             </button>
 
             <div class="flex items-center gap-2 pointer-events-auto">
-                <button onclick="replayEnvelope()" title="Replay Envelope" class="w-9 h-9 rounded-full bg-cappuccino-deep/75 backdrop-blur-md border border-foam/45 flex items-center justify-center text-milk shadow-lg hover:scale-105 transition-transform cursor-pointer">
+                <button onclick="replayEnvelope()" title="Replay Envelope" class="w-9 h-9 rounded-full bg-milktea-deep/75 backdrop-blur-md border border-foam/50 flex items-center justify-center text-milk shadow-lg hover:scale-105 transition-transform cursor-pointer">
                     <i class="fa-solid fa-envelope-open-text text-xs text-goldLight"></i>
                 </button>
-                <button id="music-toggle-btn" onclick="toggleAudio()" title="Toggle Music" class="w-9 h-9 rounded-full bg-cappuccino-deep/75 backdrop-blur-md border border-foam/45 flex items-center justify-center text-milk shadow-lg hover:scale-105 transition-transform cursor-pointer">
+                <button id="music-toggle-btn" onclick="toggleAudio()" title="Toggle Music" class="w-9 h-9 rounded-full bg-milktea-deep/75 backdrop-blur-md border border-foam/50 flex items-center justify-center text-milk shadow-lg hover:scale-105 transition-transform cursor-pointer">
                     <i id="music-icon" class="fa-solid fa-music text-xs text-goldLight"></i>
                 </button>
             </div>
         </div>
 
         <!-- ENVELOPE SCREEN -->
-        <div id="envelope-screen" class="absolute inset-0 bg-[#F4ECE1] z-50 flex flex-col justify-between items-center p-6 text-cappuccino-deep transition-all duration-1000 select-none">
+        <div id="envelope-screen" class="absolute inset-0 bg-[#F6EFE6] z-50 flex flex-col justify-between items-center p-6 text-milktea-deep transition-all duration-1000 select-none">
             <div class="pt-8 text-center">
-                <p id="env-sub" class="font-serif italic text-cappuccino-dark text-sm md:text-base leading-relaxed px-4" data-i18n="env_sub">
+                <p id="env-sub" class="font-serif italic text-milktea-deep text-sm md:text-base leading-relaxed px-4" data-i18n="env_sub">
                     You are cordially invited to share in our joy<br>as we begin our forever together 💍✨
                 </p>
             </div>
 
             <div class="relative w-full max-w-[320px] h-[240px] my-auto">
-                <div class="absolute inset-0 bg-[#DECBB5] rounded-lg shadow-xl border border-cappuccino/15"></div>
+                <div class="absolute inset-0 bg-[#E4D3C0] rounded-lg shadow-xl border border-milktea/15"></div>
                 
-                <div id="inner-card-peek" class="absolute inset-x-3 bottom-3 top-6 bg-cappuccino rounded flex flex-col items-center justify-center p-4 text-center transition-transform duration-700">
+                <div id="inner-card-peek" class="absolute inset-x-3 bottom-3 top-6 bg-milktea rounded flex flex-col items-center justify-center p-4 text-center transition-transform duration-700">
                     <p class="font-cinzel text-xs text-goldLight tracking-widest uppercase" data-i18n="wedding">Wedding</p>
                     <p class="font-script text-3xl text-milk my-1" data-i18n="couple_names">Omar & Wafaa</p>
                     <p class="font-sans text-[10px] text-foam tracking-widest" data-i18n="event_date_short">December 18, 2026</p>
                 </div>
 
-                <div class="absolute inset-0 bg-[#EADAC7] rounded-lg envelope-flap shadow-md border-t border-milk/80 pointer-events-none"></div>
-                <div id="top-flap" class="absolute inset-x-0 top-0 h-[120px] bg-[#E3D1BC] rounded-t-lg envelope-top-flap shadow-md border-b border-black/5"></div>
+                <div class="absolute inset-0 bg-[#EFE1D1] rounded-lg envelope-flap shadow-md border-t border-milk/85 pointer-events-none"></div>
+                <div id="top-flap" class="absolute inset-x-0 top-0 h-[120px] bg-[#E8D7C4] rounded-t-lg envelope-top-flap shadow-md border-b border-black/5"></div>
 
                 <div class="absolute inset-0 flex items-center justify-center z-20">
-                    <button onclick="openEnvelope()" aria-label="Open Invitation" class="wax-seal-pulse group relative w-20 h-20 rounded-full bg-gradient-to-br from-cappuccino-light via-cappuccino to-cappuccino-deep border-2 border-foam/70 shadow-2xl flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-110 active:scale-95">
-                        <div class="absolute inset-1 rounded-full border border-goldLight/50 opacity-85"></div>
-                        <div class="w-10 h-10 rounded-full bg-cappuccino-dark/90 border border-foam/40 flex items-center justify-center shadow-inner">
+                    <button onclick="openEnvelope()" aria-label="Open Invitation" class="wax-seal-pulse group relative w-20 h-20 rounded-full bg-gradient-to-br from-milktea-light via-milktea to-milktea-deep border-2 border-foam/75 shadow-2xl flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-110 active:scale-95">
+                        <div class="absolute inset-1 rounded-full border border-goldLight/55 opacity-85"></div>
+                        <div class="w-10 h-10 rounded-full bg-milktea-dark/90 border border-foam/45 flex items-center justify-center shadow-inner">
                             <i class="fa-solid fa-heart text-milk text-lg group-hover:scale-110 transition-transform"></i>
                         </div>
                     </button>
@@ -145,7 +145,7 @@
             </div>
 
             <div class="pb-6 text-center">
-                <p class="font-cinzel text-[11px] tracking-[0.25em] text-cappuccino uppercase flex items-center justify-center gap-2">
+                <p class="font-cinzel text-[11px] tracking-[0.25em] text-milktea-dark uppercase flex items-center justify-center gap-2">
                     <span class="w-6 h-[1px] bg-latte"></span>
                     <span data-i18n="env_tap">TAP THE SEAL TO OPEN</span>
                     <span class="w-6 h-[1px] bg-latte"></span>
@@ -154,13 +154,13 @@
         </div>
 
         <!-- MAIN INVITATION CONTENT -->
-        <div id="main-content" class="custom-scroll flex-1 overflow-y-auto bg-cappuccino opacity-0 transition-opacity duration-1000">
+        <div id="main-content" class="custom-scroll flex-1 overflow-y-auto bg-milktea opacity-0 transition-opacity duration-1000">
             
             <!-- SECTION 1: HERO -->
             <section class="min-h-[85dvh] flex flex-col items-center justify-center px-6 pt-16 pb-10 text-center relative">
-                <div class="absolute inset-5 border border-foam/35 rounded-3xl pointer-events-none flex flex-col justify-between p-3">
-                    <div class="flex justify-between text-foam/60 text-xs"><span>✦</span><span>✦</span></div>
-                    <div class="flex justify-between text-foam/60 text-xs"><span>✦</span><span>✦</span></div>
+                <div class="absolute inset-5 border border-foam/40 rounded-3xl pointer-events-none flex flex-col justify-between p-3">
+                    <div class="flex justify-between text-foam/65 text-xs"><span>✦</span><span>✦</span></div>
+                    <div class="flex justify-between text-foam/65 text-xs"><span>✦</span><span>✦</span></div>
                 </div>
 
                 <p class="font-cinzel text-[10px] md:text-xs tracking-[0.28em] text-foam uppercase mb-3" data-i18n="invite_title">
@@ -175,15 +175,15 @@
 
                 <div class="w-full max-w-xs my-3">
                     <div class="relative bg-milk p-3 pb-5 rounded shadow-2xl polaroid-shadow transform -rotate-2 hover:rotate-0 transition-transform duration-500">
-                        <div class="relative h-56 w-full overflow-hidden rounded bg-cappuccino-deep">
+                        <div class="relative h-56 w-full overflow-hidden rounded bg-milktea-deep">
                             <img id="polaroid-img" src="1000620058.jpg" alt="Omar and Wafaa" class="w-full h-full object-cover object-top transition-opacity duration-300">
                             
-                            <button onclick="prevPhoto()" aria-label="Previous Photo" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-cappuccino-deep/70 hover:bg-cappuccino-deep text-milk text-xs flex items-center justify-center cursor-pointer transition-colors">❮</button>
-                            <button onclick="nextPhoto()" aria-label="Next Photo" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-cappuccino-deep/70 hover:bg-cappuccino-deep text-milk text-xs flex items-center justify-center cursor-pointer transition-colors">❯</button>
+                            <button onclick="prevPhoto()" aria-label="Previous Photo" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-milktea-deep/70 hover:bg-milktea-deep text-milk text-xs flex items-center justify-center cursor-pointer transition-colors">❮</button>
+                            <button onclick="nextPhoto()" aria-label="Next Photo" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-milktea-deep/70 hover:bg-milktea-deep text-milk text-xs flex items-center justify-center cursor-pointer transition-colors">❯</button>
                         </div>
                         <div class="mt-3 flex justify-between items-center px-1">
-                            <span class="font-script text-cappuccino-dark text-xl" data-i18n="forever">Forever & Always</span>
-                            <span class="font-cinzel text-cappuccino text-[10px] tracking-widest">18.12.2026</span>
+                            <span class="font-script text-milktea-deep text-xl" data-i18n="forever">Forever & Always</span>
+                            <span class="font-cinzel text-milktea text-[10px] tracking-widest">18.12.2026</span>
                         </div>
                     </div>
                 </div>
@@ -195,30 +195,30 @@
                     Cairo, Egypt
                 </p>
 
-                <div class="mt-6 animate-bounce text-foam/80 text-xs">
+                <div class="mt-6 animate-bounce text-foam/85 text-xs">
                     <i class="fa-solid fa-chevron-down"></i>
                 </div>
             </section>
 
             <!-- SECTION 2: COUNTDOWN -->
-            <section class="py-12 px-6 bg-cappuccino-dark/65 text-center relative border-y border-foam/25">
+            <section class="py-12 px-6 bg-milktea-dark/60 text-center relative border-y border-foam/30">
                 <h2 class="font-script text-4xl text-milk mb-1" data-i18n="countdown_heading">Countdown</h2>
                 <p class="font-serif italic text-xs text-foam mb-8" data-i18n="countdown_sub">To the most special day of our lives</p>
 
                 <div class="grid grid-cols-4 gap-2 max-w-xs mx-auto" dir="ltr">
-                    <div class="gold-border p-3 rounded-xl bg-cappuccino/90">
+                    <div class="gold-border p-3 rounded-xl bg-milktea/90">
                         <span id="timer-days" class="font-cinzel text-2xl font-bold text-milk block">00</span>
                         <span class="font-sans text-[9px] tracking-widest text-foam uppercase mt-1 block" data-i18n="days">Days</span>
                     </div>
-                    <div class="gold-border p-3 rounded-xl bg-cappuccino/90">
+                    <div class="gold-border p-3 rounded-xl bg-milktea/90">
                         <span id="timer-hours" class="font-cinzel text-2xl font-bold text-milk block">00</span>
                         <span class="font-sans text-[9px] tracking-widest text-foam uppercase mt-1 block" data-i18n="hours">Hours</span>
                     </div>
-                    <div class="gold-border p-3 rounded-xl bg-cappuccino/90">
+                    <div class="gold-border p-3 rounded-xl bg-milktea/90">
                         <span id="timer-mins" class="font-cinzel text-2xl font-bold text-milk block">00</span>
                         <span class="font-sans text-[9px] tracking-widest text-foam uppercase mt-1 block" data-i18n="mins">Mins</span>
                     </div>
-                    <div class="gold-border p-3 rounded-xl bg-cappuccino/90">
+                    <div class="gold-border p-3 rounded-xl bg-milktea/90">
                         <span id="timer-secs" class="font-cinzel text-2xl font-bold text-milk block">00</span>
                         <span class="font-sans text-[9px] tracking-widest text-foam uppercase mt-1 block" data-i18n="secs">Secs</span>
                     </div>
@@ -232,25 +232,25 @@
                 <p class="font-sans text-xs text-foam mb-6" data-i18n="venue_full">The Fath Hall, Al-Mushir Tantawi Mosque, Cairo, Egypt</p>
 
                 <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                    <a href="https://maps.google.com/?q=Al-Mushir+Tantawi+Mosque+Cairo+Egypt" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full border border-foam bg-milk/15 text-milk font-cinzel text-[11px] tracking-widest hover:bg-milk hover:text-cappuccino-deep transition-all duration-300 flex items-center justify-center gap-2">
+                    <a href="https://maps.google.com/?q=Al-Mushir+Tantawi+Mosque+Cairo+Egypt" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full border border-foam bg-milk/15 text-milk font-cinzel text-[11px] tracking-widest hover:bg-milk hover:text-milktea-deep transition-all duration-300 flex items-center justify-center gap-2">
                         <i class="fa-solid fa-location-dot text-goldLight"></i> <span data-i18n="directions">GET DIRECTIONS</span>
                     </a>
-                    <button onclick="addToCalendar()" class="px-6 py-3 rounded-full border border-foam/50 bg-cappuccino-dark/50 text-milk font-cinzel text-[11px] tracking-widest hover:bg-cappuccino-dark/80 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer">
+                    <button onclick="addToCalendar()" class="px-6 py-3 rounded-full border border-foam/55 bg-milktea-dark/50 text-milk font-cinzel text-[11px] tracking-widest hover:bg-milktea-dark/80 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-regular fa-calendar-plus text-goldLight"></i> <span data-i18n="calendar">ADD TO CALENDAR</span>
                     </button>
                 </div>
             </section>
 
             <!-- SECTION 4: TIMELINE -->
-            <section class="py-14 px-6 bg-cappuccino-dark/50 border-t border-foam/25">
+            <section class="py-14 px-6 bg-milktea-dark/50 border-t border-foam/30">
                 <div class="text-center mb-10">
                     <h2 class="font-script text-5xl text-milk" data-i18n="timeline_heading">Wedding Day</h2>
                     <p class="font-cinzel text-xs text-foam tracking-widest mt-1" data-i18n="event_date_upper">DECEMBER 18, 2026</p>
                 </div>
 
-                <div id="timeline-box" class="relative max-w-xs mx-auto border-l border-foam/40 pl-6 space-y-8">
+                <div id="timeline-box" class="relative max-w-xs mx-auto border-l border-foam/45 pl-6 space-y-8">
                     <div class="relative group">
-                        <div class="timeline-dot absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-cappuccino border-2 border-foam flex items-center justify-center">
+                        <div class="timeline-dot absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-milktea border-2 border-foam flex items-center justify-center">
                             <div class="w-1.5 h-1.5 rounded-full bg-milk"></div>
                         </div>
                         <span class="font-cinzel text-xl font-bold text-goldLight">16:00</span>
@@ -261,7 +261,7 @@
                     </div>
 
                     <div class="relative group">
-                        <div class="timeline-dot absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-cappuccino border-2 border-foam flex items-center justify-center">
+                        <div class="timeline-dot absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-milktea border-2 border-foam flex items-center justify-center">
                             <div class="w-1.5 h-1.5 rounded-full bg-milk"></div>
                         </div>
                         <span class="font-cinzel text-xl font-bold text-goldLight">16:15</span>
@@ -272,7 +272,7 @@
                     </div>
 
                     <div class="relative group">
-                        <div class="timeline-dot absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-cappuccino border-2 border-foam flex items-center justify-center">
+                        <div class="timeline-dot absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-milktea border-2 border-foam flex items-center justify-center">
                             <div class="w-1.5 h-1.5 rounded-full bg-milk"></div>
                         </div>
                         <span class="font-cinzel text-xl font-bold text-goldLight">16:45</span>
@@ -283,7 +283,7 @@
                     </div>
 
                     <div class="relative group">
-                        <div class="timeline-dot absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-cappuccino border-2 border-foam flex items-center justify-center">
+                        <div class="timeline-dot absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-milktea border-2 border-foam flex items-center justify-center">
                             <div class="w-1.5 h-1.5 rounded-full bg-milk"></div>
                         </div>
                         <span class="font-cinzel text-xl font-bold text-goldLight">17:15</span>
@@ -301,7 +301,7 @@
                 <p class="font-serif italic text-xs text-foam mb-10" data-i18n="story_sub">How it all began</p>
 
                 <div class="space-y-6 max-w-xs mx-auto text-center">
-                    <div class="gold-border p-5 rounded-2xl bg-cappuccino-dark/65">
+                    <div class="gold-border p-5 rounded-2xl bg-milktea-dark/60">
                         <p class="font-cinzel text-xs text-goldLight font-semibold tracking-wider" data-i18n="s1_date">February 01, 2026</p>
                         <h3 class="font-serif text-lg text-milk my-1" data-i18n="s1_title">The Beginning</h3>
                         <p class="font-sans text-xs text-foam leading-relaxed" data-i18n="s1_desc">
@@ -309,7 +309,7 @@
                         </p>
                     </div>
 
-                    <div class="gold-border p-5 rounded-2xl bg-cappuccino-dark/65">
+                    <div class="gold-border p-5 rounded-2xl bg-milktea-dark/60">
                         <p class="font-cinzel text-xs text-goldLight font-semibold tracking-wider" data-i18n="s2_date">February 13, 2026</p>
                         <h3 class="font-serif text-lg text-milk my-1" data-i18n="s2_title">Reciting Al-Fatiha</h3>
                         <p class="font-sans text-xs text-foam leading-relaxed" data-i18n="s2_desc">
@@ -317,7 +317,7 @@
                         </p>
                     </div>
 
-                    <div class="gold-border p-5 rounded-2xl bg-cappuccino-dark/65">
+                    <div class="gold-border p-5 rounded-2xl bg-milktea-dark/60">
                         <p class="font-cinzel text-xs text-goldLight font-semibold tracking-wider" data-i18n="s3_date">February 14, 2026</p>
                         <h3 class="font-serif text-lg text-milk my-1" data-i18n="s3_title">The Engagement</h3>
                         <p class="font-sans text-xs text-foam leading-relaxed" data-i18n="s3_desc">
@@ -328,14 +328,14 @@
             </section>
 
             <!-- SECTION 6: FAQ -->
-            <section class="py-14 px-6 bg-cappuccino-dark/50 border-t border-foam/25">
+            <section class="py-14 px-6 bg-milktea-dark/50 border-t border-foam/30">
                 <div class="text-center mb-8">
                     <h2 class="font-serif text-2xl text-milk" data-i18n="faq_heading">Questions & Answers</h2>
                     <p class="font-serif italic text-xs text-foam" data-i18n="faq_sub">Good to Know</p>
                 </div>
 
                 <div class="max-w-xs mx-auto space-y-3">
-                    <div class="border border-foam/35 rounded-xl bg-cappuccino/75 overflow-hidden">
+                    <div class="border border-foam/40 rounded-xl bg-milktea/75 overflow-hidden">
                         <button onclick="toggleAccordion(1)" class="w-full p-4 text-start flex justify-between items-center font-sans text-xs text-milk font-medium cursor-pointer">
                             <span data-i18n="q1">Is parking available at the mosque?</span>
                             <i id="acc-icon-1" class="fa-solid fa-chevron-down text-goldLight text-[10px] transition-transform duration-300"></i>
@@ -345,7 +345,7 @@
                         </div>
                     </div>
 
-                    <div class="border border-foam/35 rounded-xl bg-cappuccino/75 overflow-hidden">
+                    <div class="border border-foam/40 rounded-xl bg-milktea/75 overflow-hidden">
                         <button onclick="toggleAccordion(2)" class="w-full p-4 text-start flex justify-between items-center font-sans text-xs text-milk font-medium cursor-pointer">
                             <span data-i18n="q2">What time should we arrive?</span>
                             <i id="acc-icon-2" class="fa-solid fa-chevron-down text-goldLight text-[10px] transition-transform duration-300"></i>
@@ -355,7 +355,7 @@
                         </div>
                     </div>
 
-                    <div class="border border-foam/35 rounded-xl bg-cappuccino/75 overflow-hidden">
+                    <div class="border border-foam/40 rounded-xl bg-milktea/75 overflow-hidden">
                         <button onclick="toggleAccordion(3)" class="w-full p-4 text-start flex justify-between items-center font-sans text-xs text-milk font-medium cursor-pointer">
                             <span data-i18n="q3">What is the dress code?</span>
                             <i id="acc-icon-3" class="fa-solid fa-chevron-down text-goldLight text-[10px] transition-transform duration-300"></i>
@@ -375,15 +375,15 @@
                 <form id="wish-form" class="max-w-xs mx-auto space-y-4 text-start mb-8">
                     <div>
                         <label for="wish-name" class="block font-sans text-[10px] text-foam uppercase tracking-widest mb-1" data-i18n="label_name">Your Name</label>
-                        <input type="text" id="wish-name" maxlength="60" required placeholder="e.g. Ahmed & Family" class="w-full px-4 py-2.5 rounded-xl bg-cappuccino-dark/80 border border-foam/40 text-milk placeholder-foam/50 text-xs focus:outline-none focus:border-milk">
+                        <input type="text" id="wish-name" maxlength="60" required placeholder="e.g. Ahmed & Family" class="w-full px-4 py-2.5 rounded-xl bg-milktea-dark/75 border border-foam/45 text-milk placeholder-foam/60 text-xs focus:outline-none focus:border-milk">
                     </div>
 
                     <div>
                         <label for="wish-text" class="block font-sans text-[10px] text-foam uppercase tracking-widest mb-1" data-i18n="label_wish">Your Congratulations / Wish</label>
-                        <textarea id="wish-text" maxlength="350" required rows="3" placeholder="Write your heartfelt wishes here..." class="w-full px-4 py-2.5 rounded-xl bg-cappuccino-dark/80 border border-foam/40 text-milk placeholder-foam/50 text-xs focus:outline-none focus:border-milk resize-none"></textarea>
+                        <textarea id="wish-text" maxlength="350" required rows="3" placeholder="Write your heartfelt wishes here..." class="w-full px-4 py-2.5 rounded-xl bg-milktea-dark/75 border border-foam/45 text-milk placeholder-foam/60 text-xs focus:outline-none focus:border-milk resize-none"></textarea>
                     </div>
 
-                    <button type="submit" id="wish-submit-btn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-milk via-foam to-milk text-cappuccino-deep font-cinzel font-bold text-xs tracking-widest hover:opacity-95 transition-opacity shadow-lg cursor-pointer" data-i18n="btn_send">
+                    <button type="submit" id="wish-submit-btn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-milk via-foam to-milk text-milktea-deep font-cinzel font-bold text-xs tracking-widest hover:opacity-95 transition-opacity shadow-lg cursor-pointer" data-i18n="btn_send">
                         SEND WISH 💌
                     </button>
                 </form>
@@ -397,13 +397,13 @@
 
                 <div class="mt-16 mb-6">
                     <p class="font-script text-3xl text-milk" data-i18n="couple_names">Omar & Wafaa</p>
-                    <p class="font-sans text-[9px] tracking-widest text-foam/80 uppercase mt-1" data-i18n="footer_sub">We can't wait to celebrate with you!</p>
+                    <p class="font-sans text-[9px] tracking-widest text-foam/85 uppercase mt-1" data-i18n="footer_sub">We can't wait to celebrate with you!</p>
                 </div>
             </section>
         </div>
 
         <!-- Toast Notification -->
-        <div id="toast" class="absolute bottom-6 inset-x-6 z-50 bg-milk text-cappuccino-deep font-cinzel text-xs font-semibold py-3 px-4 rounded-xl shadow-2xl text-center pointer-events-none opacity-0" data-i18n="toast_msg">
+        <div id="toast" class="absolute bottom-6 inset-x-6 z-50 bg-milk text-milktea-deep font-cinzel text-xs font-semibold py-3 px-4 rounded-xl shadow-2xl text-center pointer-events-none opacity-0" data-i18n="toast_msg">
             Thank you! Your wish has been added to the guestbook. ✨
         </div>
     </div>
@@ -549,7 +549,7 @@
                 htmlRoot.setAttribute('lang', 'ar');
                 htmlRoot.classList.add('font-arabic');
                 langBtnText.innerText = 'English';
-                if (timelineBox) timelineBox.className = "relative max-w-xs mx-auto border-r border-foam/40 pr-6 space-y-8";
+                if (timelineBox) timelineBox.className = "relative max-w-xs mx-auto border-r border-foam/45 pr-6 space-y-8";
                 timelineDots.forEach(dot => {
                     dot.classList.remove('-left-[32px]');
                     dot.classList.add('-right-[32px]');
@@ -559,7 +559,7 @@
                 htmlRoot.setAttribute('lang', 'en');
                 htmlRoot.classList.remove('font-arabic');
                 langBtnText.innerText = 'العربية';
-                if (timelineBox) timelineBox.className = "relative max-w-xs mx-auto border-l border-foam/40 pl-6 space-y-8";
+                if (timelineBox) timelineBox.className = "relative max-w-xs mx-auto border-l border-foam/45 pl-6 space-y-8";
                 timelineDots.forEach(dot => {
                     dot.classList.remove('-right-[32px]');
                     dot.classList.add('-left-[32px]');
@@ -879,14 +879,14 @@
             const defaultWish = translations[currentLang].sample_wish;
 
             const itemsHtml = wishesList.map(item => `
-                <div class="p-3 rounded-xl bg-cappuccino-dark/70 border border-foam/30 text-xs">
+                <div class="p-3 rounded-xl bg-milktea-dark/70 border border-foam/35 text-xs">
                     <p class="font-cinzel font-bold text-goldLight">${escapeHtml(item.name || '')}</p>
                     <p class="font-sans text-milk mt-1 leading-relaxed">${escapeHtml(item.text || '')}</p>
                 </div>
             `).join('');
 
             const sampleHtml = `
-                <div class="p-3 rounded-xl bg-cappuccino-dark/70 border border-foam/30 text-xs">
+                <div class="p-3 rounded-xl bg-milktea-dark/70 border border-foam/35 text-xs">
                     <p class="font-cinzel font-bold text-goldLight">${escapeHtml(defaultAuthor)}</p>
                     <p class="font-sans text-milk mt-1 leading-relaxed">${escapeHtml(defaultWish)}</p>
                 </div>
