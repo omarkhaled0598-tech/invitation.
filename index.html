@@ -94,11 +94,6 @@
 </head>
 <body class="bg-zinc-950 text-milk font-sans min-h-[100dvh] flex items-center justify-center p-0 md:p-6">
 
-    <!-- Audio Player: Place a file named "wedding.mp3" in the same folder as this HTML file -->
-    <audio id="bg-music" loop preload="metadata">
-        <source src="wedding.mp3" type="audio/mpeg">
-    </audio>
-
     <!-- Main Container -->
     <div class="relative w-full max-w-[480px] h-[100dvh] md:h-[90dvh] md:max-h-[900px] bg-milktea rounded-none md:rounded-[36px] shadow-[0_20px_60px_rgba(0,0,0,0.85)] overflow-hidden border-0 md:border border-foam/45 flex flex-col">
         
@@ -113,8 +108,8 @@
                 <button onclick="replayEnvelope()" title="Replay Envelope" class="w-9 h-9 rounded-full bg-milktea-deep/75 backdrop-blur-md border border-foam/50 flex items-center justify-center text-milk shadow-lg hover:scale-105 transition-transform cursor-pointer">
                     <i class="fa-solid fa-envelope-open-text text-xs text-goldLight"></i>
                 </button>
-                <button id="music-toggle-btn" onclick="toggleAudio()" title="Toggle Wedding Song" class="w-9 h-9 rounded-full bg-milktea-deep/75 backdrop-blur-md border border-foam/50 flex items-center justify-center text-milk shadow-lg hover:scale-105 transition-transform cursor-pointer">
-                    <i id="music-icon" class="fa-solid fa-volume-xmark text-xs text-goldLight"></i>
+                <button id="music-toggle-btn" onclick="toggleAudio()" title="Toggle Music" class="w-9 h-9 rounded-full bg-milktea-deep/75 backdrop-blur-md border border-foam/50 flex items-center justify-center text-milk shadow-lg hover:scale-105 transition-transform cursor-pointer">
+                    <i id="music-icon" class="fa-solid fa-music text-xs text-goldLight"></i>
                 </button>
             </div>
         </div>
@@ -181,8 +176,7 @@
                 <div class="w-full max-w-xs my-3">
                     <div class="relative bg-milk p-3 pb-5 rounded shadow-2xl polaroid-shadow transform -rotate-2 hover:rotate-0 transition-transform duration-500">
                         <div class="relative h-56 w-full overflow-hidden rounded bg-milktea-deep">
-                            <!-- Place photo1.jpg, photo2.jpg, photo3.jpg in the same folder -->
-                            <img id="polaroid-img" src="photo1.jpg" alt="Omar and Wafaa" onerror="this.src='https://placehold.co/600x600/6E4C34/FFFDF9?text=Omar+%26+Wafaa'" class="w-full h-full object-cover object-top transition-opacity duration-300">
+                            <img id="polaroid-img" src="WhatsApp Image 2026-12-07 at 8.05.28 AM=.jpeg" alt="Omar and Wafaa" class="w-full h-full object-cover object-top transition-opacity duration-300">
                             
                             <button onclick="prevPhoto()" aria-label="Previous Photo" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-milktea-deep/70 hover:bg-milktea-deep text-milk text-xs flex items-center justify-center cursor-pointer transition-colors">❮</button>
                             <button onclick="nextPhoto()" aria-label="Next Photo" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-milktea-deep/70 hover:bg-milktea-deep text-milk text-xs flex items-center justify-center cursor-pointer transition-colors">❯</button>
@@ -590,9 +584,9 @@
         }
 
         const photos = [
-            "photo1.jpg",
-            "photo2.jpg",
-            "photo3.jpg"
+            "WhatsApp Image 2026-12-07 at 8.05.28 AM=.jpeg",
+            "WhatsApp Image 2026-12-07 at 8.05.29 _2.jpeg",
+            "WhatsApp Image 2026-12-07 at 8.05.29 AM_2.jpeg"
         ];
         let currentPhotoIdx = 0;
 
@@ -767,57 +761,96 @@
             }
         }
 
+        /* Ambient Wedding Melody Loop */
+        let audioCtx = null;
+        let masterGain = null;
         let isPlaying = false;
-        let fadeTimer = null;
+        let loopTimer = null;
+
+        function playSoftNote(freq, startOffset, duration, peakGain, waveform = 'sine') {
+            if (!audioCtx || !masterGain || !isPlaying) return;
+            const now = audioCtx.currentTime + startOffset;
+            const osc = audioCtx.createOscillator();
+            const env = audioCtx.createGain();
+
+            osc.type = waveform;
+            osc.frequency.setValueAtTime(freq, now);
+
+            env.gain.setValueAtTime(0.0001, now);
+            env.gain.linearRampToValueAtTime(peakGain, now + duration * 0.25);
+            env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(env);
+            env.connect(masterGain);
+
+            osc.start(now);
+            osc.stop(now + duration + 0.05);
+        }
 
         function startAudio() {
-            const audio = document.getElementById('bg-music');
-            const icon = document.getElementById('music-icon');
-            if (!audio) return;
+            if (isPlaying) return;
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
 
-            if (fadeTimer) {
-                clearInterval(fadeTimer);
-                fadeTimer = null;
-            }
+                audioCtx = new AudioContextClass();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
 
-            audio.volume = 0.05;
-            const playPromise = audio.play();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                masterGain.gain.linearRampToValueAtTime(0.85, audioCtx.currentTime + 1.2);
+                masterGain.connect(audioCtx.destination);
 
-            if (playPromise !== undefined) {
-                playPromise.then(() => {
-                    isPlaying = true;
-                    if (icon) icon.className = 'fa-solid fa-volume-high text-xs text-goldLight';
+                isPlaying = true;
+                const icon = document.getElementById('music-icon');
+                if (icon) icon.className = 'fa-solid fa-music text-xs text-goldLight';
 
-                    let vol = 0.05;
-                    fadeTimer = setInterval(() => {
-                        if (vol < 0.75 && !audio.paused) {
-                            vol = Math.min(0.75, vol + 0.05);
-                            audio.volume = vol;
-                        } else {
-                            clearInterval(fadeTimer);
-                            fadeTimer = null;
-                        }
-                    }, 120);
-                }).catch(err => {
-                    console.log("Audio play prevented or file missing:", err);
-                    isPlaying = false;
-                    if (icon) icon.className = 'fa-solid fa-volume-xmark text-xs text-goldLight';
-                });
+                const progression = [
+                    { chord: [261.63, 329.63, 392.00], notes: [523.25, 659.25, 783.99, 659.25] },
+                    { chord: [220.00, 261.63, 329.63], notes: [440.00, 523.25, 659.25, 523.25] },
+                    { chord: [174.61, 220.00, 349.23], notes: [349.23, 440.00, 523.25, 440.00] },
+                    { chord: [196.00, 246.94, 392.00], notes: [392.00, 493.88, 587.33, 493.88] }
+                ];
+
+                let step = 0;
+
+                function playBar() {
+                    if (!isPlaying || !audioCtx) return;
+                    const bar = progression[step % progression.length];
+
+                    bar.chord.forEach((f) => {
+                        playSoftNote(f, 0, 3.8, 0.014, 'sine');
+                    });
+
+                    bar.notes.forEach((f, idx) => {
+                        playSoftNote(f, idx * 0.95, 1.35, 0.022, 'triangle');
+                    });
+
+                    step++;
+                }
+
+                playBar();
+                loopTimer = setInterval(playBar, 3800);
+            } catch (e) {
+                console.log("Audio playback unavailable:", e);
             }
         }
 
         function toggleAudio() {
-            const audio = document.getElementById('bg-music');
             const icon = document.getElementById('music-icon');
-            if (!audio) return;
-
-            if (isPlaying && !audio.paused) {
-                if (fadeTimer) {
-                    clearInterval(fadeTimer);
-                    fadeTimer = null;
-                }
-                audio.pause();
+            if (isPlaying) {
                 isPlaying = false;
+                if (loopTimer) {
+                    clearInterval(loopTimer);
+                    loopTimer = null;
+                }
+                if (audioCtx) {
+                    audioCtx.close();
+                    audioCtx = null;
+                }
+                masterGain = null;
                 if (icon) icon.className = 'fa-solid fa-volume-xmark text-xs text-goldLight';
             } else {
                 startAudio();
