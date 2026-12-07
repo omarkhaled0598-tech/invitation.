@@ -176,7 +176,7 @@
                 <div class="w-full max-w-xs my-3">
                     <div class="relative bg-milk p-3 pb-5 rounded shadow-2xl polaroid-shadow transform -rotate-2 hover:rotate-0 transition-transform duration-500">
                         <div class="relative h-56 w-full overflow-hidden rounded bg-milktea-deep">
-                            <img id="polaroid-img" src="old-photo-1.jpg" alt="Omar and Wafaa" class="w-full h-full object-cover object-top transition-opacity duration-300">
+                            <img id="polaroid-img" src="WhatsApp Image 2026-12-05 .jpeg" alt="Omar and Wafaa" class="w-full h-full object-cover object-top transition-opacity duration-300">
                             
                             <button onclick="prevPhoto()" aria-label="Previous Photo" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-milktea-deep/70 hover:bg-milktea-deep text-milk text-xs flex items-center justify-center cursor-pointer transition-colors">❮</button>
                             <button onclick="nextPhoto()" aria-label="Next Photo" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-milktea-deep/70 hover:bg-milktea-deep text-milk text-xs flex items-center justify-center cursor-pointer transition-colors">❯</button>
@@ -584,9 +584,15 @@
         }
 
         const photos = [
-            "old-photo-1.jpg",
-            "old-photo-2.jpg",
-            "old-photo-3.jpg"
+            "WhatsApp Image 2026-12-05 .jpeg",
+            "WhatsApp Image 2026-12-05 -10.46.38 PM.jpeg",
+            "WhatsApp Image 2026-12-05 at 11.06.45 PM (2).jpeg",
+            "WhatsApp Image 2026-12-05 at 11.06.45 PM (3).jpeg",
+            "WhatsApp Image 2026-12-05 at 11.06.45 PM.jpeg",
+            "WhatsApp Image 2026-12-05 at 11.06.45.jpeg",
+            "WhatsApp Image 2026-12-05 at 11.06.46 PM.jpeg",
+            "WhatsApp Image.jpeg",
+            "WhatsApp Image= 2026-12-05 at 10.46.38 PM.jpeg"
         ];
         let currentPhotoIdx = 0;
 
@@ -761,31 +767,9 @@
             }
         }
 
-        /* Ambient Wedding Melody Loop */
         let audioCtx = null;
-        let masterGain = null;
         let isPlaying = false;
-        let loopTimer = null;
-
-        function playSoftNote(freq, startOffset, duration, peakGain, waveform = 'sine') {
-            if (!audioCtx || !masterGain || !isPlaying) return;
-            const now = audioCtx.currentTime + startOffset;
-            const osc = audioCtx.createOscillator();
-            const env = audioCtx.createGain();
-
-            osc.type = waveform;
-            osc.frequency.setValueAtTime(freq, now);
-
-            env.gain.setValueAtTime(0.0001, now);
-            env.gain.linearRampToValueAtTime(peakGain, now + duration * 0.25);
-            env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-            osc.connect(env);
-            env.connect(masterGain);
-
-            osc.start(now);
-            osc.stop(now + duration + 0.05);
-        }
+        let timerId = null;
 
         function startAudio() {
             if (isPlaying) return;
@@ -797,42 +781,44 @@
                 if (audioCtx.state === 'suspended') {
                     audioCtx.resume();
                 }
-
-                masterGain = audioCtx.createGain();
-                masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-                masterGain.gain.linearRampToValueAtTime(0.85, audioCtx.currentTime + 1.2);
-                masterGain.connect(audioCtx.destination);
-
                 isPlaying = true;
+
                 const icon = document.getElementById('music-icon');
-                if (icon) icon.className = 'fa-solid fa-music text-xs text-goldLight';
+                if (icon) icon.className = 'fa-solid fa-volume-high text-xs text-goldLight';
 
-                const progression = [
-                    { chord: [261.63, 329.63, 392.00], notes: [523.25, 659.25, 783.99, 659.25] },
-                    { chord: [220.00, 261.63, 329.63], notes: [440.00, 523.25, 659.25, 523.25] },
-                    { chord: [174.61, 220.00, 349.23], notes: [349.23, 440.00, 523.25, 440.00] },
-                    { chord: [196.00, 246.94, 392.00], notes: [392.00, 493.88, 587.33, 493.88] }
+                const chords = [
+                    [261.63, 329.63, 392.00],
+                    [220.00, 261.63, 329.63],
+                    [174.61, 220.00, 261.63],
+                    [196.00, 246.94, 293.66]
                 ];
-
                 let step = 0;
 
-                function playBar() {
+                function playChord() {
                     if (!isPlaying || !audioCtx) return;
-                    const bar = progression[step % progression.length];
+                    const chord = chords[step % chords.length];
+                    chord.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.12);
 
-                    bar.chord.forEach((f) => {
-                        playSoftNote(f, 0, 3.8, 0.014, 'sine');
+                        const startTime = audioCtx.currentTime + idx * 0.12;
+                        gain.gain.setValueAtTime(0.0001, startTime);
+                        gain.gain.exponentialRampToValueAtTime(0.018, startTime + 0.6);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 3.6);
+
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+
+                        osc.start(startTime);
+                        osc.stop(startTime + 3.8);
                     });
-
-                    bar.notes.forEach((f, idx) => {
-                        playSoftNote(f, idx * 0.95, 1.35, 0.022, 'triangle');
-                    });
-
                     step++;
                 }
 
-                playBar();
-                loopTimer = setInterval(playBar, 3800);
+                playChord();
+                timerId = setInterval(playChord, 4000);
             } catch (e) {
                 console.log("Audio playback unavailable:", e);
             }
@@ -842,15 +828,11 @@
             const icon = document.getElementById('music-icon');
             if (isPlaying) {
                 isPlaying = false;
-                if (loopTimer) {
-                    clearInterval(loopTimer);
-                    loopTimer = null;
-                }
+                if (timerId) clearInterval(timerId);
                 if (audioCtx) {
                     audioCtx.close();
                     audioCtx = null;
                 }
-                masterGain = null;
                 if (icon) icon.className = 'fa-solid fa-volume-xmark text-xs text-goldLight';
             } else {
                 startAudio();
