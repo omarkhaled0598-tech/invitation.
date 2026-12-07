@@ -176,7 +176,7 @@
                 <div class="w-full max-w-xs my-3">
                     <div class="relative bg-milk p-3 pb-5 rounded shadow-2xl polaroid-shadow transform -rotate-2 hover:rotate-0 transition-transform duration-500">
                         <div class="relative h-56 w-full overflow-hidden rounded bg-milktea-deep">
-                            <img id="polaroid-img" src="WhatsApp Image 2026-12-05 .jpeg" alt="Omar and Wafaa" class="w-full h-full object-cover object-top transition-opacity duration-300">
+                            <img id="polaroid-img" src="WhatsApp Image 2026-12-07 at 8.05.29 .jpeg" alt="Omar and Wafaa" class="w-full h-full object-cover object-top transition-opacity duration-300">
                             
                             <button onclick="prevPhoto()" aria-label="Previous Photo" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-milktea-deep/70 hover:bg-milktea-deep text-milk text-xs flex items-center justify-center cursor-pointer transition-colors">❮</button>
                             <button onclick="nextPhoto()" aria-label="Next Photo" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-milktea-deep/70 hover:bg-milktea-deep text-milk text-xs flex items-center justify-center cursor-pointer transition-colors">❯</button>
@@ -253,7 +253,7 @@
                         <div class="timeline-dot absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-milktea border-2 border-foam flex items-center justify-center">
                             <div class="w-1.5 h-1.5 rounded-full bg-milk"></div>
                         </div>
-                        <span class="font-cinzel text-xl font-bold text-goldLight">04:00</span>
+                        <span class="font-cinzel text-xl font-bold text-goldLight">16:00</span>
                         <h3 class="font-serif text-lg text-milk tracking-wide mt-0.5" data-i18n="t1_title">CEREMONY</h3>
                         <p class="font-sans text-xs text-foam leading-relaxed mt-1" data-i18n="t1_desc">
                             Vows, rings, and the moment we say yes.
@@ -264,7 +264,7 @@
                         <div class="timeline-dot absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-milktea border-2 border-foam flex items-center justify-center">
                             <div class="w-1.5 h-1.5 rounded-full bg-milk"></div>
                         </div>
-                        <span class="font-cinzel text-xl font-bold text-goldLight">04:15</span>
+                        <span class="font-cinzel text-xl font-bold text-goldLight">16:15</span>
                         <h3 class="font-serif text-lg text-milk tracking-wide mt-0.5" data-i18n="t2_title">MARRIAGE CONTRACT</h3>
                         <p class="font-sans text-xs text-foam leading-relaxed mt-1" data-i18n="t2_desc">
                             The legal binding of our love, taking photos.
@@ -275,7 +275,7 @@
                         <div class="timeline-dot absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-milktea border-2 border-foam flex items-center justify-center">
                             <div class="w-1.5 h-1.5 rounded-full bg-milk"></div>
                         </div>
-                        <span class="font-cinzel text-xl font-bold text-goldLight">04:45</span>
+                        <span class="font-cinzel text-xl font-bold text-goldLight">16:45</span>
                         <h3 class="font-serif text-lg text-milk tracking-wide mt-0.5" data-i18n="t2b_title">Hospitality & Celebration</h3>
                         <p class="font-sans text-xs text-foam leading-relaxed mt-1" data-i18n="t2b_desc">
                             Continuing the joy with light refreshments and warm company.
@@ -286,7 +286,7 @@
                         <div class="timeline-dot absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-milktea border-2 border-foam flex items-center justify-center">
                             <div class="w-1.5 h-1.5 rounded-full bg-milk"></div>
                         </div>
-                        <span class="font-cinzel text-xl font-bold text-goldLight">05:15</span>
+                        <span class="font-cinzel text-xl font-bold text-goldLight">17:15</span>
                         <h3 class="font-serif text-lg text-milk tracking-wide mt-0.5" data-i18n="t3_title">END EVENT</h3>
                         <p class="font-sans text-xs text-foam leading-relaxed mt-1" data-i18n="t3_desc">
                             A heartfelt farewell, hugs, and the start of our new journey together.
@@ -584,10 +584,9 @@
         }
 
         const photos = [
-            "WhatsApp Image 2026-12-07 at 8.05.29",
-            "WhatsApp Image 2026-12-07 at 8.05.29 AM",
-            "WhatsApp Image 2026-12-07 at 8.05",
-            "WhatsApp Image 2026-12-05 at 11.06.45 PM (3).jpeg",
+            "WhatsApp Image 2026-12-07 at 8.05.29 .jpeg",
+            "WhatsApp Image 2026-12-07 at 8.05.29 AM.jpeg",
+            "WhatsApp Image 2026-12-07 at 8.05.jpeg"
         ];
         let currentPhotoIdx = 0;
 
@@ -762,9 +761,48 @@
             }
         }
 
+        /* Luxury Waltz & Nocturne Piano Arrangement */
         let audioCtx = null;
+        let masterGain = null;
         let isPlaying = false;
-        let timerId = null;
+        let loopTimer = null;
+
+        function playLuxNote(freq, startOffset, duration, peakGain, type = 'sine', shimmer = false) {
+            if (!audioCtx || !masterGain || !isPlaying) return;
+            const now = audioCtx.currentTime + startOffset;
+
+            const osc = audioCtx.createOscillator();
+            const env = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+
+            env.gain.setValueAtTime(0.0001, now);
+            env.gain.linearRampToValueAtTime(peakGain, now + 0.08);
+            env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(env);
+            env.connect(masterGain);
+
+            osc.start(now);
+            osc.stop(now + duration + 0.05);
+
+            if (shimmer) {
+                const overtone = audioCtx.createOscillator();
+                const overEnv = audioCtx.createGain();
+                overtone.type = 'sine';
+                overtone.frequency.setValueAtTime(freq * 2, now);
+
+                overEnv.gain.setValueAtTime(0.0001, now);
+                overEnv.gain.linearRampToValueAtTime(peakGain * 0.22, now + 0.05);
+                overEnv.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.65);
+
+                overtone.connect(overEnv);
+                overEnv.connect(masterGain);
+
+                overtone.start(now);
+                overtone.stop(now + duration * 0.7);
+            }
+        }
 
         function startAudio() {
             if (isPlaying) return;
@@ -776,44 +814,81 @@
                 if (audioCtx.state === 'suspended') {
                     audioCtx.resume();
                 }
-                isPlaying = true;
 
+                masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                masterGain.gain.linearRampToValueAtTime(0.85, audioCtx.currentTime + 1.4);
+                masterGain.connect(audioCtx.destination);
+
+                isPlaying = true;
                 const icon = document.getElementById('music-icon');
                 if (icon) icon.className = 'fa-solid fa-volume-high text-xs text-goldLight';
 
-                const chords = [
-                    [261.63, 329.63, 392.00],
-                    [220.00, 261.63, 329.63],
-                    [174.61, 220.00, 261.63],
-                    [196.00, 246.94, 293.66]
+                // Romantic C Major / A Minor / F Major / G6 Waltz progression (3/4 feel, ~82 BPM)
+                const beat = 60 / 82; // ~0.731s per beat
+                const bars = [
+                    {
+                        bass: 130.81, // C3
+                        waltz: [261.63, 329.63, 392.00], // C4, E4, G4
+                        melody: [
+                            { n: 659.25, t: 0.0, d: 1.5, g: 0.032, s: true }, // E5
+                            { n: 587.33, t: 1.5, d: 0.8, g: 0.024, s: false }, // D5
+                            { n: 523.25, t: 2.0, d: 1.2, g: 0.028, s: true }  // C5
+                        ]
+                    },
+                    {
+                        bass: 110.00, // A2
+                        waltz: [220.00, 261.63, 329.63], // A3, C4, E4
+                        melody: [
+                            { n: 493.88, t: 0.0, d: 1.4, g: 0.028, s: true }, // B4
+                            { n: 523.25, t: 1.5, d: 1.6, g: 0.030, s: true }  // C5
+                        ]
+                    },
+                    {
+                        bass: 87.31, // F2
+                        waltz: [174.61, 261.63, 349.23], // F3, C4, F4
+                        melody: [
+                            { n: 587.33, t: 0.2, d: 1.2, g: 0.028, s: true }, // D5
+                            { n: 659.25, t: 1.4, d: 1.6, g: 0.032, s: true }  // E5
+                        ]
+                    },
+                    {
+                        bass: 98.00, // G2
+                        waltz: [196.00, 246.94, 392.00], // G3, B3, G4
+                        melody: [
+                            { n: 783.99, t: 0.0, d: 1.3, g: 0.030, s: true }, // G5
+                            { n: 659.25, t: 1.3, d: 1.0, g: 0.026, s: false }, // E5
+                            { n: 587.33, t: 2.1, d: 1.1, g: 0.026, s: true }  // D5
+                        ]
+                    }
                 ];
-                let step = 0;
 
-                function playChord() {
+                let barIdx = 0;
+
+                function playBar() {
                     if (!isPlaying || !audioCtx) return;
-                    const chord = chords[step % chords.length];
-                    chord.forEach((freq, idx) => {
-                        const osc = audioCtx.createOscillator();
-                        const gain = audioCtx.createGain();
-                        osc.type = 'triangle';
-                        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.12);
+                    const bar = bars[barIdx % bars.length];
 
-                        const startTime = audioCtx.currentTime + idx * 0.12;
-                        gain.gain.setValueAtTime(0.0001, startTime);
-                        gain.gain.exponentialRampToValueAtTime(0.018, startTime + 0.6);
-                        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 3.6);
+                    // Soft warm bass on beat 1
+                    playLuxNote(bar.bass, 0, beat * 3.1, 0.042, 'sine', false);
 
-                        osc.connect(gain);
-                        gain.connect(audioCtx.destination);
-
-                        osc.start(startTime);
-                        osc.stop(startTime + 3.8);
+                    // Graceful 3-beat waltz accompaniment
+                    bar.waltz.forEach((noteFreq, i) => {
+                        const offset = i * beat;
+                        const vol = i === 0 ? 0.018 : 0.013;
+                        playLuxNote(noteFreq, offset, beat * 1.4, vol, 'triangle', false);
                     });
-                    step++;
+
+                    // Expressive upper piano melody with gentle bell shimmer
+                    bar.melody.forEach((m) => {
+                        playLuxNote(m.n, m.t * beat, m.d * beat, m.g, 'sine', m.s);
+                    });
+
+                    barIdx++;
                 }
 
-                playChord();
-                timerId = setInterval(playChord, 4000);
+                playBar();
+                loopTimer = setInterval(playBar, beat * 3 * 1000);
             } catch (e) {
                 console.log("Audio playback unavailable:", e);
             }
@@ -823,11 +898,15 @@
             const icon = document.getElementById('music-icon');
             if (isPlaying) {
                 isPlaying = false;
-                if (timerId) clearInterval(timerId);
+                if (loopTimer) {
+                    clearInterval(loopTimer);
+                    loopTimer = null;
+                }
                 if (audioCtx) {
                     audioCtx.close();
                     audioCtx = null;
                 }
+                masterGain = null;
                 if (icon) icon.className = 'fa-solid fa-volume-xmark text-xs text-goldLight';
             } else {
                 startAudio();
