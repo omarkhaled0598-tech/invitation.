@@ -176,7 +176,7 @@
                 <div class="w-full max-w-xs my-3">
                     <div class="relative bg-milk p-3 pb-5 rounded shadow-2xl polaroid-shadow transform -rotate-2 hover:rotate-0 transition-transform duration-500">
                         <div class="relative h-56 w-full overflow-hidden rounded bg-milktea-deep">
-                            <img id="polaroid-img" src="WhatsApp Image 2026-12-07 at 8.05.29 .jpeg" alt="Omar and Wafaa" class="w-full h-full object-cover object-top transition-opacity duration-300">
+                            <img id="polaroid-img" src="WhatsApp Image 2026-12-07 at 8.05.28 AM=.jpeg" alt="Omar and Wafaa" class="w-full h-full object-cover object-top transition-opacity duration-300">
                             
                             <button onclick="prevPhoto()" aria-label="Previous Photo" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-milktea-deep/70 hover:bg-milktea-deep text-milk text-xs flex items-center justify-center cursor-pointer transition-colors">❮</button>
                             <button onclick="nextPhoto()" aria-label="Next Photo" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-milktea-deep/70 hover:bg-milktea-deep text-milk text-xs flex items-center justify-center cursor-pointer transition-colors">❯</button>
@@ -584,9 +584,9 @@
         }
 
         const photos = [
-            "WhatsApp Image 2026-12-07 at 8.05.29 .jpeg",
-            "WhatsApp Image 2026-12-07 at 8.05.29 AM.jpeg",
-            "WhatsApp Image 2026-12-07 at 8.05.jpeg"
+            "WhatsApp Image 2026-12-07 at 8.05.28 AM=.jpeg",
+            "WhatsApp Image 2026-12-07 at 8.05.29 _2.jpeg",
+            "WhatsApp Image 2026-12-07 at 8.05.29 AM_2.jpeg"
         ];
         let currentPhotoIdx = 0;
 
@@ -761,23 +761,23 @@
             }
         }
 
-        /* Luxury Waltz & Nocturne Piano Arrangement */
+        /* Festive Joyful Wedding Celebration Music (Wedding March + Bright Harp & Chimes) */
         let audioCtx = null;
         let masterGain = null;
         let isPlaying = false;
         let loopTimer = null;
 
-        function playLuxNote(freq, startOffset, duration, peakGain, type = 'sine', shimmer = false) {
+        function playWeddingTone(freq, startOffset, duration, peakGain, waveform = 'triangle', bellHarmonic = false) {
             if (!audioCtx || !masterGain || !isPlaying) return;
             const now = audioCtx.currentTime + startOffset;
 
             const osc = audioCtx.createOscillator();
             const env = audioCtx.createGain();
-            osc.type = type;
+            osc.type = waveform;
             osc.frequency.setValueAtTime(freq, now);
 
             env.gain.setValueAtTime(0.0001, now);
-            env.gain.linearRampToValueAtTime(peakGain, now + 0.08);
+            env.gain.linearRampToValueAtTime(peakGain, now + 0.035);
             env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
             osc.connect(env);
@@ -786,21 +786,21 @@
             osc.start(now);
             osc.stop(now + duration + 0.05);
 
-            if (shimmer) {
-                const overtone = audioCtx.createOscillator();
-                const overEnv = audioCtx.createGain();
-                overtone.type = 'sine';
-                overtone.frequency.setValueAtTime(freq * 2, now);
+            if (bellHarmonic) {
+                const chime = audioCtx.createOscillator();
+                const chimeEnv = audioCtx.createGain();
+                chime.type = 'sine';
+                chime.frequency.setValueAtTime(freq * 2, now);
 
-                overEnv.gain.setValueAtTime(0.0001, now);
-                overEnv.gain.linearRampToValueAtTime(peakGain * 0.22, now + 0.05);
-                overEnv.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.65);
+                chimeEnv.gain.setValueAtTime(0.0001, now);
+                chimeEnv.gain.linearRampToValueAtTime(peakGain * 0.35, now + 0.02);
+                chimeEnv.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.75);
 
-                overtone.connect(overEnv);
-                overEnv.connect(masterGain);
+                chime.connect(chimeEnv);
+                chimeEnv.connect(masterGain);
 
-                overtone.start(now);
-                overtone.stop(now + duration * 0.7);
+                chime.start(now);
+                chime.stop(now + duration * 0.8);
             }
         }
 
@@ -817,78 +817,98 @@
 
                 masterGain = audioCtx.createGain();
                 masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-                masterGain.gain.linearRampToValueAtTime(0.85, audioCtx.currentTime + 1.4);
+                masterGain.gain.linearRampToValueAtTime(0.9, audioCtx.currentTime + 0.8);
                 masterGain.connect(audioCtx.destination);
 
                 isPlaying = true;
                 const icon = document.getElementById('music-icon');
                 if (icon) icon.className = 'fa-solid fa-volume-high text-xs text-goldLight';
 
-                // Romantic C Major / A Minor / F Major / G6 Waltz progression (3/4 feel, ~82 BPM)
-                const beat = 60 / 82; // ~0.731s per beat
-                const bars = [
+                // Uplifting & Festive Wedding March / Joyful Fanfare in C Major (~112 BPM)
+                const beat = 60 / 112; // ~0.535s per beat
+                const phrases = [
+                    // Phrase 1: Classic Wedding March opening fanfare ("Here Comes the Bride" joyful motif)
                     {
-                        bass: 130.81, // C3
-                        waltz: [261.63, 329.63, 392.00], // C4, E4, G4
+                        chords: [
+                            { notes: [130.81, 261.63, 329.63, 392.00], t: 0.0, d: 2.0 },
+                            { notes: [174.61, 261.63, 349.23, 440.00], t: 2.0, d: 2.0 }
+                        ],
                         melody: [
-                            { n: 659.25, t: 0.0, d: 1.5, g: 0.032, s: true }, // E5
-                            { n: 587.33, t: 1.5, d: 0.8, g: 0.024, s: false }, // D5
-                            { n: 523.25, t: 2.0, d: 1.2, g: 0.028, s: true }  // C5
+                            { f: 523.25, t: 0.0, d: 0.9, g: 0.036, b: true },  // C5
+                            { f: 698.46, t: 1.0, d: 0.7, g: 0.038, b: true },  // F5
+                            { f: 698.46, t: 1.65, d: 0.35, g: 0.034, b: false }, // F5
+                            { f: 698.46, t: 2.0, d: 1.8, g: 0.042, b: true }   // F5 (hold)
                         ]
                     },
+                    // Phrase 2: Joyful ascending wedding answer
                     {
-                        bass: 110.00, // A2
-                        waltz: [220.00, 261.63, 329.63], // A3, C4, E4
+                        chords: [
+                            { notes: [130.81, 261.63, 329.63, 392.00], t: 0.0, d: 2.0 },
+                            { notes: [196.00, 246.94, 293.66, 392.00], t: 2.0, d: 2.0 }
+                        ],
                         melody: [
-                            { n: 493.88, t: 0.0, d: 1.4, g: 0.028, s: true }, // B4
-                            { n: 523.25, t: 1.5, d: 1.6, g: 0.030, s: true }  // C5
+                            { f: 523.25, t: 0.0, d: 0.9, g: 0.036, b: true },  // C5
+                            { f: 783.99, t: 1.0, d: 0.7, g: 0.040, b: true },  // G5
+                            { f: 659.25, t: 1.65, d: 0.35, g: 0.034, b: false }, // E5
+                            { f: 698.46, t: 2.0, d: 1.8, g: 0.040, b: true }   // F5
                         ]
                     },
+                    // Phrase 3: Celebratory harp arpeggio & bright wedding bells
                     {
-                        bass: 87.31, // F2
-                        waltz: [174.61, 261.63, 349.23], // F3, C4, F4
+                        chords: [
+                            { notes: [174.61, 261.63, 349.23, 440.00], t: 0.0, d: 2.0 },
+                            { notes: [130.81, 261.63, 329.63, 392.00], t: 2.0, d: 2.0 }
+                        ],
                         melody: [
-                            { n: 587.33, t: 0.2, d: 1.2, g: 0.028, s: true }, // D5
-                            { n: 659.25, t: 1.4, d: 1.6, g: 0.032, s: true }  // E5
+                            { f: 523.25, t: 0.0, d: 0.5, g: 0.032, b: true },  // C5
+                            { f: 659.25, t: 0.5, d: 0.5, g: 0.034, b: true },  // E5
+                            { f: 783.99, t: 1.0, d: 0.5, g: 0.036, b: true },  // G5
+                            { f: 880.00, t: 1.5, d: 0.5, g: 0.038, b: true },  // A5
+                            { f: 783.99, t: 2.0, d: 1.0, g: 0.040, b: true },  // G5
+                            { f: 659.25, t: 3.0, d: 0.9, g: 0.035, b: true }   // E5
                         ]
                     },
+                    // Phrase 4: Grand festive cadence
                     {
-                        bass: 98.00, // G2
-                        waltz: [196.00, 246.94, 392.00], // G3, B3, G4
+                        chords: [
+                            { notes: [146.83, 293.66, 349.23, 440.00], t: 0.0, d: 1.5 },
+                            { notes: [196.00, 246.94, 392.00], t: 1.5, d: 1.0 },
+                            { notes: [130.81, 261.63, 329.63, 523.25], t: 2.5, d: 1.5 }
+                        ],
                         melody: [
-                            { n: 783.99, t: 0.0, d: 1.3, g: 0.030, s: true }, // G5
-                            { n: 659.25, t: 1.3, d: 1.0, g: 0.026, s: false }, // E5
-                            { n: 587.33, t: 2.1, d: 1.1, g: 0.026, s: true }  // D5
+                            { f: 698.46, t: 0.0, d: 0.75, g: 0.036, b: true }, // F5
+                            { f: 659.25, t: 0.75, d: 0.75, g: 0.036, b: true }, // E5
+                            { f: 587.33, t: 1.5, d: 0.5, g: 0.035, b: true },  // D5
+                            { f: 493.88, t: 2.0, d: 0.5, g: 0.035, b: true },  // B4
+                            { f: 523.25, t: 2.5, d: 1.5, g: 0.044, b: true }   // C5 (celebratory resolve)
                         ]
                     }
                 ];
 
-                let barIdx = 0;
+                let phraseIdx = 0;
 
-                function playBar() {
+                function playPhrase() {
                     if (!isPlaying || !audioCtx) return;
-                    const bar = bars[barIdx % bars.length];
+                    const phrase = phrases[phraseIdx % phrases.length];
 
-                    // Soft warm bass on beat 1
-                    playLuxNote(bar.bass, 0, beat * 3.1, 0.042, 'sine', false);
-
-                    // Graceful 3-beat waltz accompaniment
-                    bar.waltz.forEach((noteFreq, i) => {
-                        const offset = i * beat;
-                        const vol = i === 0 ? 0.018 : 0.013;
-                        playLuxNote(noteFreq, offset, beat * 1.4, vol, 'triangle', false);
+                    // Warm celebratory accompaniment chords
+                    phrase.chords.forEach((ch) => {
+                        ch.notes.forEach((noteFreq, idx) => {
+                            const strum = idx * 0.04;
+                            playWeddingTone(noteFreq, ch.t * beat + strum, ch.d * beat, 0.015, 'triangle', false);
+                        });
                     });
 
-                    // Expressive upper piano melody with gentle bell shimmer
-                    bar.melody.forEach((m) => {
-                        playLuxNote(m.n, m.t * beat, m.d * beat, m.g, 'sine', m.s);
+                    // Bright wedding melody + celebratory bells
+                    phrase.melody.forEach((m) => {
+                        playWeddingTone(m.f, m.t * beat, m.d * beat, m.g, 'sine', m.b);
                     });
 
-                    barIdx++;
+                    phraseIdx++;
                 }
 
-                playBar();
-                loopTimer = setInterval(playBar, beat * 3 * 1000);
+                playPhrase();
+                loopTimer = setInterval(playPhrase, beat * 4 * 1000);
             } catch (e) {
                 console.log("Audio playback unavailable:", e);
             }
