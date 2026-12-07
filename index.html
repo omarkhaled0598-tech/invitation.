@@ -94,8 +94,10 @@
 </head>
 <body class="bg-zinc-950 text-milk font-sans min-h-[100dvh] flex items-center justify-center p-0 md:p-6">
 
-    <!-- Wedding Celebration Song -->
-    <audio id="bg-music" loop preload="auto" src="https://cdn.pixabay.com/download/audio/2023/03/27/audio_5b19b65c53.mp3?filename=happy-wedding-song-143486.mp3"></audio>
+    <!-- Audio Player: Place a file named "wedding.mp3" in the same folder as this HTML file -->
+    <audio id="bg-music" loop preload="metadata">
+        <source src="wedding.mp3" type="audio/mpeg">
+    </audio>
 
     <!-- Main Container -->
     <div class="relative w-full max-w-[480px] h-[100dvh] md:h-[90dvh] md:max-h-[900px] bg-milktea rounded-none md:rounded-[36px] shadow-[0_20px_60px_rgba(0,0,0,0.85)] overflow-hidden border-0 md:border border-foam/45 flex flex-col">
@@ -112,7 +114,7 @@
                     <i class="fa-solid fa-envelope-open-text text-xs text-goldLight"></i>
                 </button>
                 <button id="music-toggle-btn" onclick="toggleAudio()" title="Toggle Wedding Song" class="w-9 h-9 rounded-full bg-milktea-deep/75 backdrop-blur-md border border-foam/50 flex items-center justify-center text-milk shadow-lg hover:scale-105 transition-transform cursor-pointer">
-                    <i id="music-icon" class="fa-solid fa-music text-xs text-goldLight"></i>
+                    <i id="music-icon" class="fa-solid fa-volume-xmark text-xs text-goldLight"></i>
                 </button>
             </div>
         </div>
@@ -179,7 +181,8 @@
                 <div class="w-full max-w-xs my-3">
                     <div class="relative bg-milk p-3 pb-5 rounded shadow-2xl polaroid-shadow transform -rotate-2 hover:rotate-0 transition-transform duration-500">
                         <div class="relative h-56 w-full overflow-hidden rounded bg-milktea-deep">
-                            <img id="polaroid-img" src="WhatsApp Image 2026-12-07 at 8.05.28 AM=.jpeg" alt="Omar and Wafaa" class="w-full h-full object-cover object-top transition-opacity duration-300">
+                            <!-- Place photo1.jpg, photo2.jpg, photo3.jpg in the same folder -->
+                            <img id="polaroid-img" src="photo1.jpg" alt="Omar and Wafaa" onerror="this.src='https://placehold.co/600x600/6E4C34/FFFDF9?text=Omar+%26+Wafaa'" class="w-full h-full object-cover object-top transition-opacity duration-300">
                             
                             <button onclick="prevPhoto()" aria-label="Previous Photo" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-milktea-deep/70 hover:bg-milktea-deep text-milk text-xs flex items-center justify-center cursor-pointer transition-colors">❮</button>
                             <button onclick="nextPhoto()" aria-label="Next Photo" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-milktea-deep/70 hover:bg-milktea-deep text-milk text-xs flex items-center justify-center cursor-pointer transition-colors">❯</button>
@@ -587,9 +590,9 @@
         }
 
         const photos = [
-            "WhatsApp Image 2026-12-07 at 8.05.28 AM=.jpeg",
-            "WhatsApp Image 2026-12-07 at 8.05.29 _2.jpeg",
-            "WhatsApp Image 2026-12-07 at 8.05.29 AM_2.jpeg"
+            "photo1.jpg",
+            "photo2.jpg",
+            "photo3.jpg"
         ];
         let currentPhotoIdx = 0;
 
@@ -764,7 +767,6 @@
             }
         }
 
-        /* Wedding Song Playback with Smooth Fade-In */
         let isPlaying = false;
         let fadeTimer = null;
 
@@ -797,7 +799,7 @@
                         }
                     }, 120);
                 }).catch(err => {
-                    console.log("Audio play prevented:", err);
+                    console.log("Audio play prevented or file missing:", err);
                     isPlaying = false;
                     if (icon) icon.className = 'fa-solid fa-volume-xmark text-xs text-goldLight';
                 });
